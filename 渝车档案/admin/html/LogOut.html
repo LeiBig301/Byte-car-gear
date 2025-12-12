@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>退出登录 - 渝车档案后台管理系统</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- 自定义CSS -->
+     <link rel="stylesheet" href="../css/LogOut.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 class="mb-0"><i class="bi bi-car-front-fill"></i> 渝车档案</h3>
+            <p class="text-muted mb-0">后台管理系统</p>
+        </div>
+        
+<ul class="nav flex-column">
+    <li class="nav-item">
+        <a class="nav-link" href="VehicleManagement.html">
+            <i class="bi bi-speedometer2"></i> 仪表盘
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="VehicleManagement.html#vehicles">
+            <i class="bi bi-truck"></i> 车辆管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="RecordManagement.html">
+            <i class="bi bi-file-text"></i> 记录管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="NodeManagement.html">
+            <i class="bi bi-diagram-3"></i> 节点管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="user.html">
+            <i class="bi bi-people"></i> 用户管理
+        </a>
+    </li>
+    <li class="nav-item mt-4">
+        <a class="nav-link" href="SystemSettings.html">
+            <i class="bi bi-gear"></i> 系统设置
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" href="LogOut.html">
+            <i class="bi bi-box-arrow-right"></i> 退出登录
+        </a>
+    </li>
+</ul>
+        
+        <div class="sidebar-footer mt-5 px-3">
+            <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                    <img src="https://ui-avatars.com/api/?name=管理员&background=0D8ABC&color=fff" class="rounded-circle" width="40" height="40" alt="管理员头像">
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h6 class="mb-0">管理员</h6>
+                    <small class="text-muted">系统管理员</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <div class="main-content" id="mainContent">
+        <!-- 顶部导航栏 -->
+        <nav class="navbar navbar-expand-lg navbar-custom mb-4">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" id="sidebarToggle">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="d-flex align-items-center">
+                    <h4 class="mb-0">退出登录</h4>
+                    <span class="badge bg-primary ms-3">版本 1.0</span>
+                </div>
+                
+                <div class="d-flex align-items-center">
+                    <div class="input-group me-3" style="width: 300px;">
+                        <input type="text" class="form-control" placeholder="搜索...">
+                        <button class="btn btn-outline-secondary" type="button">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell"></i>
+                            <span class="badge bg-danger rounded-pill">3</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">通知</h6></li>
+                            <li><a class="dropdown-item" href="#">新车注册申请 (2)</a></li>
+                            <li><a class="dropdown-item" href="#">维修记录待确认 (1)</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">查看所有通知</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 退出登录内容 -->
+        <div class="logout-container">
+            <!-- 退出图标 -->
+            <div class="logout-icon">
+                <i class="bi bi-box-arrow-right"></i>
+            </div>
+            
+            <!-- 退出标题 -->
+            <h2 class="logout-title">确认退出登录</h2>
+            
+            <!-- 退出提示信息 -->
+            <p class="logout-message">
+                您确定要退出渝车档案后台管理系统吗？退出后需要重新登录才能访问系统功能。
+            </p>
+            
+            <!-- 当前用户信息 -->
+            <div class="user-info">
+                <img src="https://ui-avatars.com/api/?name=管理员&background=0D8ABC&color=fff" class="user-avatar" alt="管理员头像">
+                <div class="user-details">
+                    <h6>管理员</h6>
+                    <p>系统管理员 | admin@yueche.com</p>
+                </div>
+            </div>
+            
+            <!-- 退出登录时间 -->
+            <div class="login-time">
+                <i class="bi bi-clock me-1"></i> 本次登录时间: <span id="loginTime">2025-11-28 09:15:42</span>
+            </div>
+            
+            <!-- 操作按钮 -->
+            <div class="mt-4">
+                <button id="logoutBtn" class="btn btn-logout">
+                    <i class="bi bi-box-arrow-right me-2"></i> 确认退出
+                </button>
+                <button id="cancelBtn" class="btn btn-cancel">
+                    <i class="bi bi-x-circle me-2"></i> 取消返回
+                </button>
+            </div>
+            
+            <!-- 退出说明 -->
+            <div class="logout-details">
+                <h6>退出登录后：</h6>
+                <ul>
+                    <li>您将无法访问后台管理系统的任何功能</li>
+                    <li>所有未保存的更改将会丢失</li>
+                    <li>系统将清除当前会话信息</li>
+                    <li>您需要重新输入用户名和密码登录</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="mb-0"><i class="bi bi-c-circle"></i> 2025 渝车档案 - 基于区块链的智能网联汽车全生命周期信用档案平台</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <p class="mb-0">文档版本: V1.0 | 编写团队: 字节工坊 | 日期: 2025年11月28日</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- 自定义JavaScript -->
+    <script src="../js/LogOut.js"></script>
+</body>
+</html>

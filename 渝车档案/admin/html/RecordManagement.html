@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>渝车档案 - 记录管理</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../css/RecordManagement.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 class="mb-0"><i class="bi bi-car-front-fill"></i> 渝车档案</h3>
+            <p class="text-muted mb-0">后台管理系统</p>
+        </div>
+        
+    <ul class="nav flex-column">
+    <li class="nav-item">
+        <a class="nav-link" href="VehicleManagement.html">
+            <i class="bi bi-speedometer2"></i> 仪表盘
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="VehicleManagement.html#vehicles">
+            <i class="bi bi-truck"></i> 车辆管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" href="RecordManagement.html">
+            <i class="bi bi-file-text"></i> 记录管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="NodeManagement.html">
+            <i class="bi bi-diagram-3"></i> 节点管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="user.html">
+            <i class="bi bi-people"></i> 用户管理
+        </a>
+    </li>
+    <li class="nav-item mt-4">
+        <a class="nav-link" href="SystemSettings.html">
+            <i class="bi bi-gear"></i> 系统设置
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="LogOut.html">
+            <i class="bi bi-box-arrow-right"></i> 退出登录
+        </a>
+    </li>
+</ul>
+        
+        <div class="sidebar-footer mt-5 px-3">
+            <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                    <img src="https://ui-avatars.com/api/?name=管理员&background=0D8ABC&color=fff" class="rounded-circle" width="40" height="40" alt="管理员头像">
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h6 class="mb-0">管理员</h6>
+                    <small class="text-muted">系统管理员</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <div class="main-content" id="mainContent">
+        <!-- 顶部导航栏 -->
+        <nav class="navbar navbar-expand-lg navbar-custom mb-4">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" id="sidebarToggle">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="d-flex align-items-center">
+                    <h4 class="mb-0">记录管理</h4>
+                    <span class="badge bg-primary ms-3">版本 1.0</span>
+                </div>
+                
+                <div class="d-flex align-items-center">
+                    <div class="input-group me-3" style="width: 300px;">
+                        <input type="text" class="form-control" id="recordSearch" placeholder="搜索记录编号、VIN码或描述...">
+                        <button class="btn btn-outline-secondary" type="button" id="searchBtn">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="dropdown me-3">
+                        <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-filter"></i> 筛选
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">记录类型</h6></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="all">全部记录</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="maintenance">保养记录</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="repair">维修记录</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="accident">事故记录</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="transfer">过户记录</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="clearFilter">清除筛选</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell"></i>
+                            <span class="badge bg-danger rounded-pill" id="notificationCount">2</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">通知</h6></li>
+                            <li><a class="dropdown-item" href="#">保养提醒: 渝A12345 (今日)</a></li>
+                            <li><a class="dropdown-item" href="#">新维修记录待审核 (1)</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">查看所有通知</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 记录管理主区域 -->
+        <section id="records">
+            <!-- 统计卡片 -->
+            <div class="row g-4 mb-4">
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">总记录数</h6>
+                                    <h3 class="mb-0" id="totalRecords">2,847</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up"></i> 8.5% 月增长</small>
+                                </div>
+                                <div class="stat-icon bg-primary">
+                                    <i class="bi bi-file-text"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">保养记录</h6>
+                                    <h3 class="mb-0" id="maintenanceCount">1,245</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up"></i> 5.2% 月增长</small>
+                                </div>
+                                <div class="stat-icon bg-success">
+                                    <i class="bi bi-tools"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">维修记录</h6>
+                                    <h3 class="mb-0" id="repairCount">856</h3>
+                                    <small class="text-warning"><i class="bi bi-arrow-right"></i> 1.3% 月增长</small>
+                                </div>
+                                <div class="stat-icon bg-warning">
+                                    <i class="bi bi-wrench"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">待审核记录</h6>
+                                    <h3 class="mb-0" id="pendingCount">14</h3>
+                                    <small class="text-danger"><i class="bi bi-arrow-down"></i> 2.1% 周减少</small>
+                                </div>
+                                <div class="stat-icon bg-danger">
+                                    <i class="bi bi-clock"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 图表和快速操作 -->
+            <div class="row g-4 mb-4">
+                <div class="col-xl-8">
+                    <div class="chart-container">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5>记录类型分布</h5>
+                            <select class="form-select form-select-sm" style="width: auto;" id="chartPeriod">
+                                <option value="month">本月</option>
+                                <option value="quarter">本季度</option>
+                                <option value="year">本年</option>
+                            </select>
+                        </div>
+                        <canvas id="recordTypeChart" height="250"></canvas>
+                    </div>
+                </div>
+                
+                <div class="col-xl-4">
+                    <div class="chart-container">
+                        <h5 class="mb-3">快速操作</h5>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addRecordModal">
+                                <i class="bi bi-plus-circle me-2"></i> 新增记录
+                            </button>
+                            <button class="btn btn-outline-primary" id="exportRecordsBtn">
+                                <i class="bi bi-download me-2"></i> 导出记录
+                            </button>
+                            <button class="btn btn-outline-secondary" id="printRecordsBtn">
+                                <i class="bi bi-printer me-2"></i> 打印记录
+                            </button>
+                            <button class="btn btn-outline-warning" id="bulkUpdateBtn">
+                                <i class="bi bi-pencil-square me-2"></i> 批量更新
+                            </button>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h6>最近活动</h6>
+                            <div class="record-timeline">
+                                <div class="timeline-item">
+                                    <small class="text-muted">10分钟前</small>
+                                    <p class="mb-1">新增维修记录 (记录号: R20231128001)</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <small class="text-muted">2小时前</small>
+                                    <p class="mb-1">审核通过保养记录 (记录号: M20231127005)</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <small class="text-muted">昨天 15:30</small>
+                                    <p class="mb-1">上传事故记录附件 (VIN: JTDBU4E30L0012345)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 标签页导航 -->
+            <ul class="nav nav-tabs mb-3" id="recordTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#all" type="button" role="tab">全部记录</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="maintenance-tab" data-bs-toggle="tab" data-bs-target="#maintenance" type="button" role="tab">保养记录</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="repair-tab" data-bs-toggle="tab" data-bs-target="#repair" type="button" role="tab">维修记录</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="accident-tab" data-bs-toggle="tab" data-bs-target="#accident" type="button" role="tab">事故记录</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="transfer-tab" data-bs-toggle="tab" data-bs-target="#transfer" type="button" role="tab">过户记录</button>
+                </li>
+            </ul>
+            
+            <!-- 标签页内容 -->
+            <div class="tab-content" id="recordTabsContent">
+                <!-- 全部记录标签页 -->
+                <div class="tab-pane fade show active" id="all" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>全部车辆记录</h5>
+                        <div class="d-flex">
+                            <select class="form-select form-select-sm me-2" style="width: auto;" id="sortRecords">
+                                <option value="newest">按时间倒序</option>
+                                <option value="oldest">按时间正序</option>
+                                <option value="type">按记录类型</option>
+                            </select>
+                            <button class="btn btn-sm btn-outline-secondary" id="refreshRecords">
+                                <i class="bi bi-arrow-clockwise"></i> 刷新
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="allRecordsTable">
+                                <thead>
+                                    <tr>
+                                        <th width="50">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="selectAllRecords">
+                                            </div>
+                                        </th>
+                                        <th>记录编号</th>
+                                        <th>车辆信息</th>
+                                        <th>记录类型</th>
+                                        <th>记录时间</th>
+                                        <th>里程数</th>
+                                        <th>费用(元)</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="allRecordsBody">
+                                    <!-- 记录数据将通过JavaScript动态加载 -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- 分页 -->
+                        <div class="d-flex justify-content-between align-items-center p-3 border-top">
+                            <div class="text-muted">
+                                显示 <span id="recordsStart">1</span> 到 <span id="recordsEnd">10</span> 项，共 <span id="recordsTotal">2,847</span> 项
+                            </div>
+                            <nav aria-label="记录列表分页">
+                                <ul class="pagination mb-0" id="recordsPagination">
+                                    <!-- 分页将通过JavaScript动态生成 -->
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 保养记录标签页 -->
+                <div class="tab-pane fade" id="maintenance" role="tabpanel">
+                    <h5>车辆保养记录</h5>
+                    <p class="text-muted">显示所有车辆的保养记录，包括常规保养、换油、轮胎更换等。</p>
+                    <!-- 内容结构与全部记录类似，可通过JavaScript动态加载 -->
+                </div>
+                
+                <!-- 维修记录标签页 -->
+                <div class="tab-pane fade" id="repair" role="tabpanel">
+                    <h5>车辆维修记录</h5>
+                    <p class="text-muted">显示所有车辆的维修记录，包括故障修复、零件更换等。</p>
+                    <!-- 内容结构与全部记录类似，可通过JavaScript动态加载 -->
+                </div>
+                
+                <!-- 事故记录标签页 -->
+                <div class="tab-pane fade" id="accident" role="tabpanel">
+                    <h5>车辆事故记录</h5>
+                    <p class="text-muted">显示所有车辆的事故记录，包括事故时间、地点、责任认定等信息。</p>
+                    <!-- 内容结构与全部记录类似，可通过JavaScript动态加载 -->
+                </div>
+                
+                <!-- 过户记录标签页 -->
+                <div class="tab-pane fade" id="transfer" role="tabpanel">
+                    <h5>车辆过户记录</h5>
+                    <p class="text-muted">显示所有车辆的过户记录，包括前车主、现车主、过户时间等信息。</p>
+                    <!-- 内容结构与全部记录类似，可通过JavaScript动态加载 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 新增记录模态框 -->
+        <div class="modal fade" id="addRecordModal" tabindex="-1" aria-labelledby="addRecordModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addRecordModalLabel">新增车辆记录</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="addRecordForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="recordType" class="form-label">记录类型 <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="recordType" required>
+                                            <option value="">选择记录类型</option>
+                                            <option value="maintenance">保养记录</option>
+                                            <option value="repair">维修记录</option>
+                                            <option value="accident">事故记录</option>
+                                            <option value="transfer">过户记录</option>
+                                            <option value="inspection">检测记录</option>
+                                            <option value="other">其他记录</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="vehicleSelect" class="form-label">关联车辆 <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="vehicleSelect" required>
+                                            <option value="">选择车辆</option>
+                                            <option value="JTDBU4E30L0012345">丰田凯美瑞 2020款 (VIN: JTDBU4E30L0012345)</option>
+                                            <option value="LBV5S3108MSC12345">宝马3系 2021款 (VIN: LBV5S3108MSC12345)</option>
+                                            <option value="LFV3A28WXK3012345">奥迪A6L 2019款 (VIN: LFV3A28WXK3012345)</option>
+                                            <option value="5YJ3E1EAXNF123456">特斯拉 Model 3 2022款 (VIN: 5YJ3E1EAXNF123456)</option>
+                                            <option value="LVHCV2763K5123456">本田雅阁 2018款 (VIN: LVHCV2763K5123456)</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="recordDate" class="form-label">记录日期 <span class="text-danger">*</span></label>
+                                        <input type="date" class="form-control" id="recordDate" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="mileageAtRecord" class="form-label">记录时里程(km)</label>
+                                        <input type="number" class="form-control" id="mileageAtRecord" placeholder="例如：58200">
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="recordCost" class="form-label">记录费用(元)</label>
+                                        <input type="number" class="form-control" id="recordCost" placeholder="例如：1200.50" step="0.01">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="recordLocation" class="form-label">记录地点</label>
+                                        <input type="text" class="form-control" id="recordLocation" placeholder="例如：重庆某某4S店">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="recordOperator" class="form-label">操作人员</label>
+                                        <input type="text" class="form-control" id="recordOperator" placeholder="例如：张师傅">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="recordStatus" class="form-label">记录状态</label>
+                                        <select class="form-select" id="recordStatus">
+                                            <option value="pending">待审核</option>
+                                            <option value="approved" selected>已审核</option>
+                                            <option value="rejected">已拒绝</option>
+                                            <option value="archived">已归档</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="recordDescription" class="form-label">记录描述 <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="recordDescription" rows="4" placeholder="请详细描述记录内容..." required></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="recordAttachments" class="form-label">附件上传</label>
+                                <input type="file" class="form-control" id="recordAttachments" multiple>
+                                <small class="text-muted">支持图片、PDF、Word文档，单个文件不超过10MB</small>
+                            </div>
+                            
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="blockchainRecord" checked>
+                                <label class="form-check-label" for="blockchainRecord">
+                                    上链保存（记录将存储到区块链，不可篡改）
+                                </label>
+                            </div>
+                            
+                            <div class="d-flex justify-content-end">
+                                <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">取消</button>
+                                <button type="submit" class="btn btn-primary">提交记录</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 记录详情模态框 -->
+        <div class="modal fade" id="recordDetailModal" tabindex="-1" aria-labelledby="recordDetailModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="recordDetailModalLabel">记录详情</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                    </div>
+                    <div class="modal-body" id="recordDetailContent">
+                        <!-- 记录详情将通过JavaScript动态加载 -->
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                        <button type="button" class="btn btn-primary" id="editRecordBtn">编辑记录</button>
+                        <button type="button" class="btn btn-outline-danger" id="deleteRecordBtn">删除记录</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="mb-0"><i class="bi bi-c-circle"></i> 2025 渝车档案 - 基于区块链的智能网联汽车全生命周期信用档案平台</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <p class="mb-0">文档版本: V1.0 | 编写团队: 字节工坊 | 日期: 2025年11月28日</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- 自定义JavaScript -->
+     <script src="../js/VehicleManagement.js"></script>
+     <script src="../js/RecordManagement.js"></script>
+</body>
+</html>

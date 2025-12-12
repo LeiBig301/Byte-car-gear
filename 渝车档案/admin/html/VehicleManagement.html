@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>渝车档案 - 后台管理系统</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- 自定义CSS -->
+     <link rel="stylesheet" href="../css/VehicleManagement.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 class="mb-0"><i class="bi bi-car-front-fill"></i> 渝车档案</h3>
+            <p class="text-muted mb-0">后台管理系统</p>
+        </div>
+        
+        <ul class="nav flex-column">
+    <li class="nav-item">
+        <a class="nav-link" href="VehicleManagement.html">
+            <i class="bi bi-speedometer2"></i> 仪表盘
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" href="VehicleManagement.html#vehicles">
+            <i class="bi bi-truck"></i> 车辆管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="RecordManagement.html">
+            <i class="bi bi-file-text"></i> 记录管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="NodeManagement.html">
+            <i class="bi bi-diagram-3"></i> 节点管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="user.html">
+            <i class="bi bi-people"></i> 用户管理
+        </a>
+    </li>
+    <li class="nav-item mt-4">
+        <a class="nav-link" href="SystemSettings.html">
+            <i class="bi bi-gear"></i> 系统设置
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="LogOut.html">
+            <i class="bi bi-box-arrow-right"></i> 退出登录
+        </a>
+    </li>
+</ul>
+        
+        <div class="sidebar-footer mt-5 px-3">
+            <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                    <img src="https://ui-avatars.com/api/?name=管理员&background=0D8ABC&color=fff" class="rounded-circle" width="40" height="40" alt="管理员头像">
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h6 class="mb-0">管理员</h6>
+                    <small class="text-muted">系统管理员</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <div class="main-content" id="mainContent">
+        <!-- 顶部导航栏 -->
+        <nav class="navbar navbar-expand-lg navbar-custom mb-4">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" id="sidebarToggle">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="d-flex align-items-center">
+                    <h4 class="mb-0">车辆管理</h4>
+                    <span class="badge bg-primary ms-3">版本 1.0</span>
+                </div>
+                
+                <div class="d-flex align-items-center">
+                    <div class="input-group me-3" style="width: 300px;">
+                        <input type="text" class="form-control" placeholder="搜索车辆VIN码或品牌...">
+                        <button class="btn btn-outline-secondary" type="button">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell"></i>
+                            <span class="badge bg-danger rounded-pill">3</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">通知</h6></li>
+                            <li><a class="dropdown-item" href="#">新车注册申请 (2)</a></li>
+                            <li><a class="dropdown-item" href="#">维修记录待确认 (1)</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">查看所有通知</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 仪表盘部分 -->
+        <section id="dashboard" class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4>仪表盘概览</h4>
+                <div>
+                    <button class="btn btn-outline-primary me-2"><i class="bi bi-download"></i> 导出数据</button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addVehicleModal"><i class="bi bi-plus-circle"></i> 新增车辆</button>
+                </div>
+            </div>
+            
+            <!-- 统计卡片 -->
+            <div class="row g-4 mb-4">
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">总车辆数</h6>
+                                    <h3 class="mb-0">1,247</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up"></i> 12.5% 月增长</small>
+                                </div>
+                                <div class="stat-icon bg-primary">
+                                    <i class="bi bi-truck"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">总查询次数</h6>
+                                    <h3 class="mb-0">8,564</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up"></i> 8.3% 月增长</small>
+                                </div>
+                                <div class="stat-icon bg-success">
+                                    <i class="bi bi-search"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">近期新增车辆</h6>
+                                    <h3 class="mb-0">43</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up"></i> 5.2% 周增长</small>
+                                </div>
+                                <div class="stat-icon bg-warning">
+                                    <i class="bi bi-plus-circle"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">待处理记录</h6>
+                                    <h3 class="mb-0">12</h3>
+                                    <small class="text-danger"><i class="bi bi-arrow-down"></i> 3.1% 周减少</small>
+                                </div>
+                                <div class="stat-icon bg-danger">
+                                    <i class="bi bi-clock"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 车辆管理部分 -->
+        <section id="vehicles">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4>车辆列表</h4>
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-secondary active">全部车辆</button>
+                    <button type="button" class="btn btn-outline-secondary">已上链</button>
+                    <button type="button" class="btn btn-outline-secondary">待审核</button>
+                </div>
+            </div>
+            
+            <!-- 车辆表格 -->
+            <div class="table-container">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th width="50">#</th>
+                                <th>车辆信息</th>
+                                <th>VIN码</th>
+                                <th>注册日期</th>
+                                <th>里程数</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" class="vehicle-img me-3" alt="车辆图片">
+                                        <div>
+                                            <h6 class="mb-1">丰田凯美瑞 2020款</h6>
+                                            <small class="text-muted">黑色 / 2.5L 豪华版</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><code>JTDBU4E30L0012345</code></td>
+                                <td>2020-08-15</td>
+                                <td>58,200 km</td>
+                                <td>
+                                    <span class="status-badge bg-success text-white">已上链</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary action-btn" title="查看">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-warning action-btn" title="编辑">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger action-btn" title="删除">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>2</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" class="vehicle-img me-3" alt="车辆图片">
+                                        <div>
+                                            <h6 class="mb-1">宝马3系 2021款</h6>
+                                            <small class="text-muted">白色 / 325Li M运动套装</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><code>LBV5S3108MSC12345</code></td>
+                                <td>2021-03-22</td>
+                                <td>32,500 km</td>
+                                <td>
+                                    <span class="status-badge bg-success text-white">已上链</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary action-btn" title="查看">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-warning action-btn" title="编辑">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger action-btn" title="删除">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>3</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" class="vehicle-img me-3" alt="车辆图片">
+                                        <div>
+                                            <h6 class="mb-1">奥迪A6L 2019款</h6>
+                                            <small class="text-muted">银色 / 45 TFSI 臻选动感型</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><code>LFV3A28WXK3012345</code></td>
+                                <td>2019-11-05</td>
+                                <td>78,400 km</td>
+                                <td>
+                                    <span class="status-badge bg-warning text-dark">待审核</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary action-btn" title="查看">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-warning action-btn" title="编辑">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger action-btn" title="删除">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>4</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="https://images.unsplash.com/photo-1563720223485-8d6d6c6c8d3d?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" class="vehicle-img me-3" alt="车辆图片">
+                                        <div>
+                                            <h6 class="mb-1">特斯拉 Model 3 2022款</h6>
+                                            <small class="text-muted">红色 / 后轮驱动版</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><code>5YJ3E1EAXNF123456</code></td>
+                                <td>2022-05-18</td>
+                                <td>15,300 km</td>
+                                <td>
+                                    <span class="status-badge bg-success text-white">已上链</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary action-btn" title="查看">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-warning action-btn" title="编辑">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger action-btn" title="删除">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>5</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" class="vehicle-img me-3" alt="车辆图片">
+                                        <div>
+                                            <h6 class="mb-1">本田雅阁 2018款</h6>
+                                            <small class="text-muted">蓝色 / 260TURBO 精英版</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><code>LVHCV2763K5123456</code></td>
+                                <td>2018-07-30</td>
+                                <td>102,800 km</td>
+                                <td>
+                                    <span class="status-badge bg-secondary text-white">未上链</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary action-btn" title="查看">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-warning action-btn" title="编辑">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger action-btn" title="删除">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- 分页 -->
+                <div class="d-flex justify-content-between align-items-center p-3 border-top">
+                    <div class="text-muted">
+                        显示 1 到 5 项，共 1,247 项
+                    </div>
+                    <nav aria-label="车辆列表分页">
+                        <ul class="pagination mb-0">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">上一页</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">下一页</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新增车辆模态框 -->
+        <div class="modal fade" id="addVehicleModal" tabindex="-1" aria-labelledby="addVehicleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addVehicleModalLabel">新增车辆</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="addVehicleForm">
+                            <div class="row mb-4">
+                                <div class="col-md-8">
+                                    <h6>车辆基本信息</h6>
+                                    <p class="text-muted small">请填写车辆的基本信息，系统将自动生成唯一二维码</p>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="vin" class="form-label">VIN码 <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="vin" placeholder="例如：JTDBU4E30L0012345" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="brand" class="form-label">品牌 <span class="text-danger">*</span></label>
+                                            <select class="form-select" id="brand" required>
+                                                <option value="">选择品牌</option>
+                                                <option value="toyota">丰田</option>
+                                                <option value="bmw">宝马</option>
+                                                <option value="audi">奥迪</option>
+                                                <option value="tesla">特斯拉</option>
+                                                <option value="honda">本田</option>
+                                                <option value="其他">其他</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="model" class="form-label">型号 <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="model" placeholder="例如：凯美瑞 2020款" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="color" class="form-label">颜色</label>
+                                            <input type="text" class="form-control" id="color" placeholder="例如：黑色">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="registerDate" class="form-label">注册日期 <span class="text-danger">*</span></label>
+                                            <input type="date" class="form-control" id="registerDate" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="mileage" class="form-label">当前里程(km)</label>
+                                            <input type="number" class="form-control" id="mileage" placeholder="例如：58200">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="description" class="form-label">车辆描述</label>
+                                        <textarea class="form-control" id="description" rows="3" placeholder="可选的车辆描述信息..."></textarea>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <div class="qr-code-container">
+                                        <div class="text-center mb-3">
+                                            <h6>车辆专属二维码</h6>
+                                            <p class="text-muted small">提交后将生成二维码</p>
+                                        </div>
+                                        <div class="qr-code bg-white p-3 mb-3">
+                                            <!-- 二维码占位符 -->
+                                            <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                                                <div class="text-center">
+                                                    <i class="bi bi-qr-code-scan display-4"></i>
+                                                    <p class="mt-2">二维码预览</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <p class="text-muted small text-center">扫描此二维码可查看车辆档案</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-end">
+                                <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">取消</button>
+                                <button type="submit" class="btn btn-primary">提交并生成二维码</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="mb-0"><i class="bi bi-c-circle"></i> 2025 渝车档案 - 基于区块链的智能网联汽车全生命周期信用档案平台</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <p class="mb-0">文档版本: V1.0 | 编写团队: 字节工坊 | 日期: 2025年11月28日</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- 自定义JavaScript -->
+  
+       <script src="../js/VehicleManagement.js"></script>
+</body>
+</html>

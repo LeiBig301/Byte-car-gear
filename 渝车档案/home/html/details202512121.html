@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>车辆档案详情 | 渝车档案</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../css/details202512121.css">
+  <!-- ECharts 和 Iconify -->
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+
+<body>
+  <!-- Bootstrap 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img alt="渝车档案logo" height="45" src="../images/system.jpg" width="45" class="me-2 rounded">
+        渝车档案
+      </a>
+      
+      <!-- 汉堡菜单按钮 -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+              aria-controls="navbarNav" aria-expanded="false" aria-label="切换导航">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <!-- 导航菜单 -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link " href="./yuche.html" aria-current="page">
+              <i class="bi bi-car-front me-1"></i>车辆查询
+            </a>
+          </li>
+            <li class="nav-item">
+            <a class="nav-link active" href="#">
+              <i class="bi bi-card-checklist me-1"></i>车辆详情
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              <i class="bi bi-info-circle me-1"></i>关于我们
+            </a>
+          </li>
+        
+        </ul>
+        
+        <!-- 用户信息 -->
+        <div class="d-flex align-items-center">
+          <span class="text-white me-3 d-none d-sm-inline">用户名</span>
+          <img alt="用户头像" class="rounded-circle" height="40" 
+               src="../images/u=520343531,2599065610&fm=253&fmt=auto&app=138&f=JPEG.webp" width="40">
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主要内容区域 -->
+  <div class="container py-4">
+    <!-- 顶部车辆信息卡片 -->
+    <div class="custom-card p-4 mb-4">
+      <div class="row align-items-center">
+        <div class="col-md-3 col-lg-2 mb-3 mb-md-0">
+          <img alt="Vehicle model image" class="img-fluid rounded" 
+               src="../images/cerFf6lVC79jw.jpg">
+        </div>
+        <div class="col-md-9 col-lg-10">
+          <h1 class="h2 fw-bold mb-3">长安 UNI-V 2022款 1.5T 尊贵型</h1>
+          <div class="row">
+            <div class="col-6 col-md-3 mb-3">
+              <p class="text-muted small mb-1">VIN码</p>
+              <p class="fw-medium mb-0">LSVFA49J8F2103567</p>
+            </div>
+            <div class="col-6 col-md-3 mb-3">
+              <p class="text-muted small mb-1">上牌日期</p>
+              <p class="fw-medium mb-0">2022-08-15</p>
+            </div>
+            <div class="col-6 col-md-3 mb-3">
+              <p class="text-muted small mb-1">当前里程</p>
+              <p class="fw-medium mb-0 text-primary">28,650公里</p>
+            </div>
+            <div class="col-6 col-md-3 mb-3">
+              <p class="text-muted small mb-1">车辆状态</p>
+              <p class="fw-medium mb-0 text-success">无重大事故</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中部图表区域 -->
+    <div class="row mb-4">
+      <!-- 左侧折线图 -->
+      <div class="col-lg-8 mb-4 mb-lg-0">
+        <div class="custom-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="h4 fw-semibold mb-0">里程历史</h2>
+            <div class="mileage-toggle-container" id="mileageToggle">
+              <div class="mileage-toggle-slider right"></div>
+              <button type="button" class="mileage-toggle-btn" id="btnOneYear">
+                一年
+              </button>
+              <button type="button" class="mileage-toggle-btn active" id="btnAll">
+                全部
+              </button>
+            </div>
+          </div>
+          <div class="h-300" id="mileageChart" style="height: 300px;"></div>
+        </div>
+      </div>
+      
+      <!-- 右侧时间轴 -->
+      <div class="col-lg-4">
+        <div class="custom-card p-4 h-100">
+          <h2 class="h4 fw-semibold mb-4">重要事件时间轴</h2>
+          <div class="timeline">
+            <div class="d-flex mb-4">
+              <div class="flex-shrink-0 me-3">
+                <div class="bg-success bg-opacity-10 rounded-circle p-2">
+                  <i class="bi bi-wrench text-success fs-5"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1">
+                <h5 class="fw-medium mb-1">常规保养</h5>
+                <p class="text-muted small mb-1">2023-11-20 | 里程 25,300公里</p>
+                <p class="small mb-0">更换机油、机滤，全车检查正常</p>
+              </div>
+            </div>
+            
+            <div class="d-flex mb-4">
+              <div class="flex-shrink-0 me-3">
+                <div class="bg-warning bg-opacity-10 rounded-circle p-2">
+                  <iconify-icon class="text-warning" icon="mdi:car-brake-alert" width="20" height="20"></iconify-icon>
+                </div>
+              </div>
+              <div class="flex-grow-1">
+                <h5 class="fw-medium mb-1">刹车片更换</h5>
+                <p class="text-muted small mb-1">2023-07-15 | 里程 20,100公里</p>
+                <p class="small mb-0">前轮刹车片更换，后轮检查正常</p>
+              </div>
+            </div>
+            
+            <div class="d-flex mb-4">
+              <div class="flex-shrink-0 me-3">
+                <div class="bg-danger bg-opacity-10 rounded-circle p-2">
+                  <iconify-icon class="text-danger" icon="mdi:car-crash" width="20" height="20"></iconify-icon>
+                </div>
+              </div>
+              <div class="flex-grow-1">
+                <h5 class="fw-medium mb-1">左前翼子板修复</h5>
+                <p class="text-muted small mb-1">2023-03-10 | 里程 15,800公里</p>
+                <p class="small mb-0">轻微剐蹭，无结构损伤</p>
+              </div>
+            </div>
+            
+            <div class="d-flex">
+              <div class="flex-shrink-0 me-3">
+                <div class="bg-primary bg-opacity-10 rounded-circle p-2">
+                  <i class="bi bi-key text-primary fs-5"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1">
+                <h5 class="fw-medium mb-1">车辆过户</h5>
+                <p class="text-muted small mb-1">2022-12-05 | 里程 8,200公里</p>
+                <p class="small mb-0">原车主转售至现车主</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部详细记录 -->
+    <div class="custom-card p-4">
+      <h2 class="h4 fw-semibold mb-4">详细记录</h2>
+      <div class="table-responsive">
+        <table class="table custom-table">
+          <thead>
+            <tr>
+              <th scope="col">日期</th>
+              <th scope="col">类型</th>
+              <th scope="col">里程</th>
+              <th scope="col">服务商</th>
+              <th scope="col">详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2023-11-20</td>
+              <td><span class="badge bg-success">保养</span></td>
+              <td>25,300公里</td>
+              <td>长安汽车4S店</td>
+              <td>更换机油、机滤</td>
+            </tr>
+            <tr>
+              <td>2023-07-15</td>
+              <td><span class="badge bg-warning text-dark">维修</span></td>
+              <td>20,100公里</td>
+              <td>快修先生</td>
+              <td>更换前轮刹车片</td>
+            </tr>
+            <tr>
+              <td>2023-03-10</td>
+              <td><span class="badge bg-danger">事故</span></td>
+              <td>15,800公里</td>
+              <td>钣金专家</td>
+              <td>左前翼子板修复</td>
+            </tr>
+            <tr>
+              <td>2022-12-05</td>
+              <td><span class="badge bg-primary">过户</span></td>
+              <td>8,200公里</td>
+              <td>车管所</td>
+              <td>所有权变更登记</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <!-- 区块链验证组件 -->
+      <div class="mt-4 p-4 blockchain-section text-white rounded">
+        <h2 class="h4 fw-semibold mb-4">区块链数据验证</h2>
+        <div class="row mb-4">
+          <div class="col-md-4 mb-3 mb-md-0">
+            <p class="small text-light mb-1">当前数据哈希</p>
+            <p class="small font-monospace mb-0 text-light">0x7d3fe...b4c2a</p>
+          </div>
+          <div class="col-md-4 mb-3 mb-md-0">
+            <p class="small text-light mb-1">区块高度</p>
+            <p class="small font-monospace mb-0 text-light">#124,567</p>
+          </div>
+          <div class="col-md-4">
+            <p class="small text-light mb-1">最后更新时间</p>
+            <p class="small font-monospace mb-0 text-light">2023-11-28 14:35:21</p>
+          </div>
+        </div>
+        <div class="d-flex flex-column flex-md-row align-items-md-center">
+          <button class="btn btn-primary mb-3 mb-md-0 me-md-3" id="verifyBtn">
+            立即验证数据完整性
+          </button>
+          <div class="d-flex align-items-center d-none" id="verifyResult">
+            <i class="bi bi-check-circle-fill text-success me-2 fs-5"></i>
+            <span class="text-success fw-medium">数据验证通过，未被篡改</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+          <p class="mb-0">© 2025 渝车档案 - 基于区块链的智能网联汽车全生命周期信用档案平台</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <p class="mb-0">最后更新：2025年12月01日</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- 自定义脚本 -->
+  <script src="../js/details202512121.js"></script>
+</body>
+</html>

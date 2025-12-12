@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>渝车档案 - 用户管理系统</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 自定义CSS -->
+    <link rel="stylesheet" href="../css/user.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 class="mb-0"><i class="bi bi-people-fill"></i> 渝车档案</h3>
+            <p class="text-muted mb-0">用户管理系统</p>
+        </div>
+        
+        <ul class="nav flex-column">
+    <li class="nav-item">
+        <a class="nav-link" href="VehicleManagement.html">
+            <i class="bi bi-speedometer2"></i> 仪表盘
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="VehicleManagement.html#vehicles">
+            <i class="bi bi-truck"></i> 车辆管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="RecordManagement.html">
+            <i class="bi bi-file-text"></i> 记录管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="NodeManagement.html">
+            <i class="bi bi-diagram-3"></i> 节点管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" href="user.html">
+            <i class="bi bi-people"></i> 用户管理
+        </a>
+    </li>
+    <li class="nav-item mt-4">
+        <a class="nav-link" href="SystemSettings.html">
+            <i class="bi bi-gear"></i> 系统设置
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="LogOut.html">
+            <i class="bi bi-box-arrow-right"></i> 退出登录
+        </a>
+    </li>
+</ul>
+        
+        <div class="sidebar-footer mt-5 px-3">
+            <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                    <img src="https://ui-avatars.com/api/?name=用户管理员&background=0D8ABC&color=fff" class="rounded-circle" width="40" height="40" alt="管理员头像">
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h6 class="mb-0">用户管理员</h6>
+                    <small class="text-muted">超级管理员</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <div class="main-content" id="mainContent">
+        <!-- 顶部导航栏 -->
+        <nav class="navbar navbar-expand-lg navbar-custom mb-4">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" id="sidebarToggle">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="d-flex align-items-center">
+                    <h4 class="mb-0">用户管理</h4>
+                    <span class="badge bg-primary ms-3">版本 2.0</span>
+                </div>
+                
+                <div class="d-flex align-items-center">
+                    <div class="input-group me-3" style="width: 300px;">
+                        <input type="text" class="form-control" id="userSearch" placeholder="搜索用户名、邮箱或手机号...">
+                        <button class="btn btn-outline-secondary" type="button" id="searchBtn">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="dropdown me-3">
+                        <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-filter"></i> 筛选
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">用户状态</h6></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="all">全部用户</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="active">活跃用户</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="inactive">未激活用户</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="locked">锁定用户</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">用户角色</h6></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="admin">管理员</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="editor">编辑</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="viewer">查看者</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="user">普通用户</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell"></i>
+                            <span class="badge bg-danger rounded-pill" id="notificationCount">2</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">用户通知</h6></li>
+                            <li><a class="dropdown-item" href="#"><span class="badge bg-warning me-2">新</span> 3个新用户注册待审核</a></li>
+                            <li><a class="dropdown-item" href="#"><span class="badge bg-danger me-2">急</span> 用户 U-007 密码尝试失败过多</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">查看所有通知</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 用户管理主区域 -->
+        <section id="users">
+            <!-- 统计卡片 -->
+            <div class="row g-4 mb-4">
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">总用户数</h6>
+                                    <h3 class="mb-0" id="totalUsers">1,247</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up"></i> 12.5% 月增长</small>
+                                </div>
+                                <div class="stat-icon bg-primary">
+                                    <i class="bi bi-people"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">活跃用户</h6>
+                                    <h3 class="mb-0" id="activeUsers">892</h3>
+                                    <small class="text-success"><i class="bi bi-check-circle"></i> 71.5% 活跃率</small>
+                                </div>
+                                <div class="stat-icon bg-success">
+                                    <i class="bi bi-person-check"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">新增用户</h6>
+                                    <h3 class="mb-0" id="newUsers">43</h3>
+                                    <small class="text-success"><i class="bi bi-person-plus"></i> 本月新增</small>
+                                </div>
+                                <div class="stat-icon bg-warning">
+                                    <i class="bi bi-person-add"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">锁定用户</h6>
+                                    <h3 class="mb-0" id="lockedUsers">8</h3>
+                                    <small class="text-danger"><i class="bi bi-exclamation-triangle"></i> 需要关注</small>
+                                </div>
+                                <div class="stat-icon bg-danger">
+                                    <i class="bi bi-person-x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 标签页导航 -->
+            <ul class="nav nav-tabs mb-3" id="userTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="list-tab" data-bs-toggle="tab" data-bs-target="#list" type="button" role="tab">用户列表</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="roles-tab" data-bs-toggle="tab" data-bs-target="#roles" type="button" role="tab">角色权限</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="logs-tab" data-bs-toggle="tab" data-bs-target="#logs" type="button" role="tab">登录日志</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="activity-tab" data-bs-toggle="tab" data-bs-target="#activity" type="button" role="tab">用户活动</button>
+                </li>
+            </ul>
+            
+            <!-- 标签页内容 -->
+            <div class="tab-content" id="userTabsContent">
+                <!-- 用户列表标签页 -->
+                <div class="tab-pane fade show active" id="list" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>系统用户列表</h5>
+                        <div class="d-flex">
+                            <button class="btn btn-sm btn-outline-primary me-2" id="refreshUsers">
+                                <i class="bi bi-arrow-clockwise"></i> 刷新
+                            </button>
+                            <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">
+                                <i class="bi bi-plus-circle"></i> 添加用户
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="usersTable">
+                                <thead>
+                                    <tr>
+                                        <th width="50">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="selectAllUsers">
+                                            </div>
+                                        </th>
+                                        <th>用户信息</th>
+                                        <th>角色</th>
+                                        <th>状态</th>
+                                        <th>邮箱</th>
+                                        <th>手机号</th>
+                                        <th>注册时间</th>
+                                        <th>最后登录</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    <!-- 用户数据将通过JavaScript动态加载 -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- 分页 -->
+                        <div class="d-flex justify-content-between align-items-center p-3 border-top">
+                            <div class="text-muted">
+                                显示 <span id="usersStart">1</span> 到 <span id="usersEnd">10</span> 项，共 <span id="usersTotal">1,247</span> 项
+                            </div>
+                            <nav aria-label="用户列表分页">
+                                <ul class="pagination mb-0" id="usersPagination">
+                                    <!-- 分页将通过JavaScript动态生成 -->
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 角色权限标签页 -->
+                <div class="tab-pane fade" id="roles" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>角色与权限管理</h5>
+                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addRoleModal">
+                            <i class="bi bi-plus-circle"></i> 添加角色
+                        </button>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="card stat-card mb-4">
+                                <div class="card-body">
+                                    <h5 class="card-title">角色分布</h5>
+                                    <div class="mt-3">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>管理员</span>
+                                            <span class="fw-bold">8 人</span>
+                                        </div>
+                                        <div class="progress mb-3" style="height: 10px;">
+                                            <div class="progress-bar bg-danger" style="width: 0.6%"></div>
+                                        </div>
+                                        
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>编辑</span>
+                                            <span class="fw-bold">24 人</span>
+                                        </div>
+                                        <div class="progress mb-3" style="height: 10px;">
+                                            <div class="progress-bar bg-warning" style="width: 1.9%"></div>
+                                        </div>
+                                        
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>查看者</span>
+                                            <span class="fw-bold">46 人</span>
+                                        </div>
+                                        <div class="progress mb-3" style="height: 10px;">
+                                            <div class="progress-bar bg-info" style="width: 3.7%"></div>
+                                        </div>
+                                        
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>普通用户</span>
+                                            <span class="fw-bold">1,169 人</span>
+                                        </div>
+                                        <div class="progress mb-3" style="height: 10px;">
+                                            <div class="progress-bar bg-secondary" style="width: 93.8%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card stat-card">
+                                <div class="card-body">
+                                    <h5 class="card-title">快速操作</h5>
+                                    <div class="d-grid gap-2 mt-3">
+                                        <button class="btn btn-outline-primary" id="exportUsersBtn">
+                                            <i class="bi bi-download me-2"></i> 导出用户
+                                        </button>
+                                        <button class="btn btn-outline-secondary" id="bulkAssignRoleBtn">
+                                            <i class="bi bi-person-gear me-2"></i> 批量分配角色
+                                        </button>
+                                        <button class="btn btn-outline-warning" id="sendNotificationBtn">
+                                            <i class="bi bi-bell me-2"></i> 发送通知
+                                        </button>
+                                        <button class="btn btn-outline-danger" id="deactivateUsersBtn">
+                                            <i class="bi bi-person-x me-2"></i> 批量停用
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-8">
+                            <div class="card stat-card">
+                                <div class="card-body">
+                                    <h5 class="card-title">角色权限详情</h5>
+                                    
+                                    <div class="accordion mt-3" id="rolesAccordion">
+                                        <!-- 管理员角色 -->
+                                        <div class="accordion-item">
+                                            <h2 class="accordion-header">
+                                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAdmin">
+                                                    <span class="role-badge role-admin me-2">管理员</span>
+                                                    <span class="fw-medium">系统最高权限，可管理所有功能</span>
+                                                </button>
+                                            </h2>
+                                            <div id="collapseAdmin" class="accordion-collapse collapse show" data-bs-parent="#rolesAccordion">
+                                                <div class="accordion-body">
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <h6>权限列表</h6>
+                                                            <div class="permission-card">
+                                                                <div class="permission-item">
+                                                                    <input type="checkbox" class="permission-checkbox" id="perm1" checked disabled>
+                                                                    <label for="perm1" class="mb-0">用户管理（增删改查）</label>
+                                                                </div>
+                                                                <div class="permission-item">
+                                                                    <input type="checkbox" class="permission-checkbox" id="perm2" checked disabled>
+                                                                    <label for="perm2" class="mb-0">角色与权限管理</label>
+                                                                </div>
+                                                                <div class="permission-item">
+                                                                    <input type="checkbox" class="permission-checkbox" id="perm3" checked disabled>
+                                                                    <label for="perm3" class="mb-0">系统配置管理</label>
+                                                                </div>
+                                                                <div class="permission-item">
+                                                                    <input type="checkbox" class="permission-checkbox" id="perm4" checked disabled>
+                                                                    <label for="perm4" class="mb-0">数据备份与恢复</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <h6>角色信息</h6>
+                                                            <p><strong>用户数量：</strong>8 人</p>
+                                                            <p><strong>创建时间：</strong>2023-01-15</p>
+                                                            <p><strong>描述：</strong>系统最高权限角色，拥有所有功能的管理权限</p>
+                                                            <div class="mt-3">
+                                                                <button class="btn btn-sm btn-outline-primary">编辑角色</button>
+                                                                <button class="btn btn-sm btn-outline-danger ms-2">删除角色</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- 编辑角色 -->
+                                        <div class="accordion-item">
+                                            <h2 class="accordion-header">
+                                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEditor">
+                                                    <span class="role-badge role-editor me-2">编辑</span>
+                                                    <span class="fw-medium">可管理车辆和记录，但不能管理用户</span>
+                                                </button>
+                                            </h2>
+                                            <div id="collapseEditor" class="accordion-collapse collapse" data-bs-parent="#rolesAccordion">
+                                                <div class="accordion-body">
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <h6>权限列表</h6>
+                                                            <div class="permission-card">
+                                                                <div class="permission-item">
+                                                                    <input type="checkbox" class="permission-checkbox" id="perm5" checked disabled>
+                                                                    <label for="perm5" class="mb-0">车辆管理（增删改查）</label>
+                                                                </div>
+                                                                <div class="permission-item">
+                                                                    <input type="checkbox" class="permission-checkbox" id="perm6" checked disabled>
+                                                                    <label for="perm6" class="mb-0">记录管理（增删改查）</label>
+                                                                </div>
+                                                                <div class="permission-item">
+                                                                    <input type="checkbox" class="permission-checkbox" id="perm7" checked disabled>
+                                                                    <label for="perm7" class="mb-0">数据导出</label>
+                                                                </div>
+                                                                <div class="permission-item">
+                                                                    <input type="checkbox" class="permission-checkbox" id="perm8" disabled>
+                                                                    <label for="perm8" class="mb-0 text-muted">用户管理</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <h6>角色信息</h6>
+                                                            <p><strong>用户数量：</strong>24 人</p>
+                                                            <p><strong>创建时间：</strong>2023-02-10</p>
+                                                            <p><strong>描述：</strong>可管理车辆和记录内容，但不能管理用户和系统配置</p>
+                                                            <div class="mt-3">
+                                                                <button class="btn btn-sm btn-outline-primary">编辑角色</button>
+                                                                <button class="btn btn-sm btn-outline-danger ms-2">删除角色</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- 查看者角色 -->
+                                        <div class="accordion-item">
+                                            <h2 class="accordion-header">
+                                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseViewer">
+                                                    <span class="role-badge role-viewer me-2">查看者</span>
+                                                    <span class="fw-medium">只能查看数据，不能进行任何修改</span>
+                                                </button>
+                                            </h2>
+                                            <div id="collapseViewer" class="accordion-collapse collapse" data-bs-parent="#rolesAccordion">
+                                                <div class="accordion-body">
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <h6>权限列表</h6>
+                                                            <div class="permission-card">
+                                                                <div class="permission-item">
+                                                                    <input type="checkbox" class="permission-checkbox" id="perm9" checked disabled>
+                                                                    <label for="perm9" class="mb-0">车辆查看</label>
+                                                                </div>
+                                                                <div class="permission-item">
+                                                                    <input type="checkbox" class="permission-checkbox" id="perm10" checked disabled>
+                                                                    <label for="perm10" class="mb-0">记录查看</label>
+                                                                </div>
+                                                                <div class="permission-item">
+                                                                    <input type="checkbox" class="permission-checkbox" id="perm11" disabled>
+                                                                    <label for="perm11" class="mb-0 text-muted">数据导出</label>
+                                                                </div>
+                                                                <div class="permission-item">
+                                                                    <input type="checkbox" class="permission-checkbox" id="perm12" disabled>
+                                                                    <label for="perm12" class="mb-0 text-muted">任何修改操作</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <h6>角色信息</h6>
+                                                            <p><strong>用户数量：</strong>46 人</p>
+                                                            <p><strong>创建时间：</strong>2023-03-05</p>
+                                                            <p><strong>描述：</strong>只读角色，可以查看所有数据但不能进行任何修改</p>
+                                                            <div class="mt-3">
+                                                                <button class="btn btn-sm btn-outline-primary">编辑角色</button>
+                                                                <button class="btn btn-sm btn-outline-danger ms-2">删除角色</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 登录日志标签页 -->
+                <div class="tab-pane fade" id="logs" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>用户登录日志</h5>
+                        <div class="d-flex">
+                            <select class="form-select form-select-sm me-2" style="width: auto;" id="logDateRange">
+                                <option value="today">今天</option>
+                                <option value="week" selected>本周</option>
+                                <option value="month">本月</option>
+                                <option value="all">全部</option>
+                            </select>
+                            <button class="btn btn-sm btn-outline-secondary" id="exportLogsBtn">
+                                <i class="bi bi-download"></i> 导出日志
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="card stat-card">
+                                <div class="card-body text-center">
+                                    <h6 class="text-muted mb-2">总登录次数</h6>
+                                    <h3 class="mb-0">8,564</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card stat-card">
+                                <div class="card-body text-center">
+                                    <h6 class="text-muted mb-2">成功登录</h6>
+                                    <h3 class="mb-0 text-success">8,432</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card stat-card">
+                                <div class="card-body text-center">
+                                    <h6 class="text-muted mb-2">失败登录</h6>
+                                    <h3 class="mb-0 text-danger">132</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card stat-card">
+                                <div class="card-body text-center">
+                                    <h6 class="text-muted mb-2">当前在线</h6>
+                                    <h3 class="mb-0 text-primary">47</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>时间</th>
+                                        <th>用户</th>
+                                        <th>IP地址</th>
+                                        <th>地点</th>
+                                        <th>设备/浏览器</th>
+                                        <th>状态</th>
+                                        <th>详情</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2025-11-28 14:30:22</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="https://ui-avatars.com/api/?name=张三&background=0d6efd&color=fff" class="user-avatar me-2">
+                                                <span>张三</span>
+                                            </div>
+                                        </td>
+                                        <td><code>192.168.1.101</code></td>
+                                        <td>重庆</td>
+                                        <td>Chrome / Windows</td>
+                                        <td><span class="badge bg-success">成功</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">详情</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-11-28 14:25:15</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="https://ui-avatars.com/api/?name=李四&background=198754&color=fff" class="user-avatar me-2">
+                                                <span>李四</span>
+                                            </div>
+                                        </td>
+                                        <td><code>192.168.1.102</code></td>
+                                        <td>北京</td>
+                                        <td>Firefox / macOS</td>
+                                        <td><span class="badge bg-success">成功</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">详情</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-11-28 14:18:33</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="https://ui-avatars.com/api/?name=王五&background=ffc107&color=000" class="user-avatar me-2">
+                                                <span>王五</span>
+                                            </div>
+                                        </td>
+                                        <td><code>192.168.1.103</code></td>
+                                        <td>上海</td>
+                                        <td>Safari / iOS</td>
+                                        <td><span class="badge bg-danger">失败</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">详情</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-11-28 14:10:05</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="https://ui-avatars.com/api/?name=赵六&background=dc3545&color=fff" class="user-avatar me-2">
+                                                <span>赵六</span>
+                                            </div>
+                                        </td>
+                                        <td><code>192.168.1.104</code></td>
+                                        <td>广州</td>
+                                        <td>Edge / Windows</td>
+                                        <td><span class="badge bg-success">成功</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">详情</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-11-28 13:55:42</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="https://ui-avatars.com/api/?name=孙七&background=6c757d&color=fff" class="user-avatar me-2">
+                                                <span>孙七</span>
+                                            </div>
+                                        </td>
+                                        <td><code>192.168.1.105</code></td>
+                                        <td>成都</td>
+                                        <td>Chrome / Android</td>
+                                        <td><span class="badge bg-success">成功</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">详情</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- 分页 -->
+                        <div class="d-flex justify-content-between align-items-center p-3 border-top">
+                            <div class="text-muted">
+                                显示 1 到 5 项，共 8,564 项
+                            </div>
+                            <nav aria-label="登录日志分页">
+                                <ul class="pagination mb-0">
+                                    <li class="page-item disabled">
+                                        <a class="page-link" href="#" tabindex="-1">上一页</a>
+                                    </li>
+                                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="#">下一页</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <h6>登录时间分布</h6>
+                                <div class="text-center text-muted py-5">
+                                    <i class="bi bi-bar-chart display-4"></i>
+                                    <p class="mt-3">登录时间分布图表</p>
+                                    <small>显示用户在不同时间段的登录频率</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <h6>登录设备分布</h6>
+                                <div class="text-center text-muted py-5">
+                                    <i class="bi bi-pie-chart display-4"></i>
+                                    <p class="mt-3">登录设备分布图表</p>
+                                    <small>显示用户使用的设备和浏览器分布</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 用户活动标签页 -->
+                <div class="tab-pane fade" id="activity" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>用户活动监控</h5>
+                        <div class="d-flex">
+                            <select class="form-select form-select-sm me-2" style="width: auto;" id="activityType">
+                                <option value="all">全部活动</option>
+                                <option value="login">登录活动</option>
+                                <option value="vehicle">车辆操作</option>
+                                <option value="record">记录操作</option>
+                                <option value="system">系统操作</option>
+                            </select>
+                            <button class="btn btn-sm btn-outline-secondary" id="realtimeToggle">
+                                <i class="bi bi-play-circle"></i> 实时监控
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-timeline" id="activityTimeline">
+                        <div class="timeline-item">
+                            <small class="text-muted">10分钟前</small>
+                            <p class="mb-1"><strong>张三</strong> 登录了系统</p>
+                            <small class="text-muted">IP: 192.168.1.101 | 地点: 重庆 | 设备: Chrome/Windows</small>
+                        </div>
+                        <div class="timeline-item">
+                            <small class="text-muted">25分钟前</small>
+                            <p class="mb-1"><strong>李四</strong> 添加了新车辆 "宝马3系 2021款"</p>
+                            <small class="text-muted">VIN: LBV5S3108MSC12345 | 时间: 14:25</small>
+                        </div>
+                        <div class="timeline-item">
+                            <small class="text-muted">45分钟前</small>
+                            <p class="mb-1"><strong>王五</strong> 更新了维修记录 "R20231128001"</p>
+                            <small class="text-muted">车辆: 丰田凯美瑞 2020款 | 费用: ¥1,850.00</small>
+                        </div>
+                        <div class="timeline-item">
+                            <small class="text-muted">1小时前</small>
+                            <p class="mb-1"><strong>赵六</strong> 导出了车辆数据</p>
+                            <small class="text-muted">格式: Excel | 记录数: 1,247 | 时间: 13:30</small>
+                        </div>
+                        <div class="timeline-item">
+                            <small class="text-muted">2小时前</small>
+                            <p class="mb-1"><strong>孙七</strong> 登录失败 (密码错误)</p>
+                            <small class="text-muted">IP: 192.168.1.105 | 地点: 成都 | 尝试次数: 3</small>
+                        </div>
+                        <div class="timeline-item">
+                            <small class="text-muted">3小时前</small>
+                            <p class="mb-1"><strong>管理员</strong> 修改了用户 "钱八" 的角色权限</p>
+                            <small class="text-muted">从 "普通用户" 改为 "编辑" | 时间: 11:45</small>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <h6>活跃用户排行</h6>
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>排名</th>
+                                                <th>用户</th>
+                                                <th>活动次数</th>
+                                                <th>最后活动</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="https://ui-avatars.com/api/?name=张三&background=0d6efd&color=fff" class="user-avatar me-2">
+                                                        <span>张三</span>
+                                                    </div>
+                                                </td>
+                                                <td>142</td>
+                                                <td>10分钟前</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="https://ui-avatars.com/api/?name=李四&background=198754&color=fff" class="user-avatar me-2">
+                                                        <span>李四</span>
+                                                    </div>
+                                                </td>
+                                                <td>128</td>
+                                                <td>25分钟前</td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="https://ui-avatars.com/api/?name=赵六&background=dc3545&color=fff" class="user-avatar me-2">
+                                                        <span>赵六</span>
+                                                    </div>
+                                                </td>
+                                                <td>115</td>
+                                                <td>1小时前</td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="https://ui-avatars.com/api/?name=王五&background=ffc107&color=000" class="user-avatar me-2">
+                                                        <span>王五</span>
+                                                    </div>
+                                                </td>
+                                                <td>98</td>
+                                                <td>45分钟前</td>
+                                            </tr>
+                                            <tr>
+                                                <td>5</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="https://ui-avatars.com/api/?name=孙七&background=6c757d&color=fff" class="user-avatar me-2">
+                                                        <span>孙七</span>
+                                                    </div>
+                                                </td>
+                                                <td>76</td>
+                                                <td>2小时前</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <h6>操作类型分布</h6>
+                                <div class="text-center text-muted py-5">
+                                    <i class="bi bi-pie-chart display-4"></i>
+                                    <p class="mt-3">用户操作类型分布图表</p>
+                                    <small>显示用户各类操作的频率分布</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新增用户模态框 -->
+        <div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addUserModalLabel">添加新用户</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="addUserForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="userName" class="form-label">用户名 <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="userName" placeholder="例如：zhangsan" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="userEmail" class="form-label">邮箱地址 <span class="text-danger">*</span></label>
+                                        <input type="email" class="form-control" id="userEmail" placeholder="例如：zhangsan@example.com" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="userPhone" class="form-label">手机号 <span class="text-danger">*</span></label>
+                                        <input type="tel" class="form-control" id="userPhone" placeholder="例如：13800138000" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="userPassword" class="form-label">初始密码 <span class="text-danger">*</span></label>
+                                        <input type="password" class="form-control" id="userPassword" required>
+                                        <small class="text-muted">至少8个字符，包含字母和数字</small>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="confirmPassword" class="form-label">确认密码 <span class="text-danger">*</span></label>
+                                        <input type="password" class="form-control" id="confirmPassword" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="userFullName" class="form-label">真实姓名</label>
+                                        <input type="text" class="form-control" id="userFullName" placeholder="例如：张三">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="userRole" class="form-label">用户角色 <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="userRole" required>
+                                            <option value="">选择角色</option>
+                                            <option value="admin">管理员</option>
+                                            <option value="editor">编辑</option>
+                                            <option value="viewer">查看者</option>
+                                            <option value="user" selected>普通用户</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="userDepartment" class="form-label">所属部门</label>
+                                        <select class="form-select" id="userDepartment">
+                                            <option value="">选择部门</option>
+                                            <option value="it">信息技术部</option>
+                                            <option value="sales">销售部</option>
+                                            <option value="service">售后服务部</option>
+                                            <option value="finance">财务部</option>
+                                            <option value="management">管理层</option>
+                                            <option value="other">其他</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="userDescription" class="form-label">用户描述</label>
+                                        <textarea class="form-control" id="userDescription" rows="3" placeholder="用户的职责和描述信息..."></textarea>
+                                    </div>
+                                    
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" id="sendWelcomeEmail" checked>
+                                        <label class="form-check-label" for="sendWelcomeEmail">
+                                            发送欢迎邮件（包含账号信息和初始密码）
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle me-2"></i>
+                                添加用户后，系统将自动发送账户激活邮件。用户首次登录时需要修改初始密码。
+                            </div>
+                            
+                            <div class="d-flex justify-content-end">
+                                <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">取消</button>
+                                <button type="submit" class="btn btn-primary">添加用户</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 新增角色模态框 -->
+        <div class="modal fade" id="addRoleModal" tabindex="-1" aria-labelledby="addRoleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addRoleModalLabel">添加新角色</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="addRoleForm">
+                            <div class="mb-3">
+                                <label for="roleName" class="form-label">角色名称 <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="roleName" placeholder="例如：审计员" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="roleCode" class="form-label">角色代码 <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="roleCode" placeholder="例如：auditor" required>
+                                <small class="text-muted">英文字母，用于系统识别角色</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="roleDescription" class="form-label">角色描述</label>
+                                <textarea class="form-control" id="roleDescription" rows="3" placeholder="角色的职责和权限描述..."></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">权限设置</label>
+                                <div class="permission-card">
+                                    <div class="permission-item">
+                                        <input type="checkbox" class="permission-checkbox" id="perm13">
+                                        <label for="perm13" class="mb-0">用户查看</label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" class="permission-checkbox" id="perm14">
+                                        <label for="perm14" class="mb-0">车辆查看</label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" class="permission-checkbox" id="perm15">
+                                        <label for="perm15" class="mb-0">记录查看</label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" class="permission-checkbox" id="perm16">
+                                        <label for="perm16" class="mb-0">数据导出</label>
+                                    </div>
+                                    <div class="permission-item">
+                                        <input type="checkbox" class="permission-checkbox" id="perm17">
+                                        <label for="perm17" class="mb-0">审计日志查看</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-end">
+                                <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">取消</button>
+                                <button type="submit" class="btn btn-primary">添加角色</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 用户详情模态框 -->
+        <div class="modal fade" id="userDetailModal" tabindex="-1" aria-labelledby="userDetailModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="userDetailModalLabel">用户详情</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                    </div>
+                    <div class="modal-body" id="userDetailContent">
+                        <!-- 用户详情将通过JavaScript动态加载 -->
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                        <button type="button" class="btn btn-primary" id="editUserBtn">编辑用户</button>
+                        <button type="button" class="btn btn-outline-danger" id="deleteUserBtn">删除用户</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="mb-0"><i class="bi bi-c-circle"></i> 2025 渝车档案 - 基于区块链的智能网联汽车全生命周期信用档案平台</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <p class="mb-0">文档版本: V2.0 | 编写团队: 字节工坊 | 日期: 2025年11月28日</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- 自定义JavaScript -->
+     <script src="../js/VehicleManagement.js"></script>
+     <script src="../js/user.js"></script>
+</body>
+</html>

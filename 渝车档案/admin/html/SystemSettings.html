@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>渝车档案 - 系统设置</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 自定义CSS -->
+   <link rel="stylesheet" href="../css/SystemSettings.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 class="mb-0"><i class="bi bi-gear-fill"></i> 渝车档案</h3>
+            <p class="text-muted mb-0">系统设置</p>
+        </div>
+        
+    <ul class="nav flex-column">
+    <li class="nav-item">
+        <a class="nav-link" href="VehicleManagement.html">
+            <i class="bi bi-speedometer2"></i> 仪表盘
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="VehicleManagement.html#vehicles">
+            <i class="bi bi-truck"></i> 车辆管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="RecordManagement.html">
+            <i class="bi bi-file-text"></i> 记录管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="NodeManagement.html">
+            <i class="bi bi-diagram-3"></i> 节点管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="user.html">
+            <i class="bi bi-people"></i> 用户管理
+        </a>
+    </li>
+    <li class="nav-item mt-4">
+        <a class="nav-link active" href="SystemSettings.html">
+            <i class="bi bi-gear"></i> 系统设置
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="LogOut.html">
+            <i class="bi bi-box-arrow-right"></i> 退出登录
+        </a>
+    </li>
+</ul>
+
+        
+        <div class="sidebar-footer mt-5 px-3">
+            <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                    <img src="https://ui-avatars.com/api/?name=系统管理员&background=0D8ABC&color=fff" class="rounded-circle" width="40" height="40" alt="管理员头像">
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h6 class="mb-0">系统管理员</h6>
+                    <small class="text-muted">超级管理员</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <div class="main-content" id="mainContent">
+        <!-- 顶部导航栏 -->
+        <nav class="navbar navbar-expand-lg navbar-custom mb-4">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" id="sidebarToggle">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="d-flex align-items-center">
+                    <h4 class="mb-0">系统设置</h4>
+                    <span class="badge bg-primary ms-3">版本 3.0</span>
+                </div>
+                
+                <div class="d-flex align-items-center">
+                    <div class="input-group me-3" style="width: 300px;">
+                        <input type="text" class="form-control" id="settingSearch" placeholder="搜索设置项...">
+                        <button class="btn btn-outline-secondary" type="button" id="searchBtn">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="dropdown me-3">
+                        <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-tools"></i> 工具
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">快速操作</h6></li>
+                            <li><a class="dropdown-item" href="#" id="clearCacheBtn"><i class="bi bi-trash me-2"></i> 清除缓存</a></li>
+                            <li><a class="dropdown-item" href="#" id="restartServicesBtn"><i class="bi bi-arrow-clockwise me-2"></i> 重启服务</a></li>
+                            <li><a class="dropdown-item" href="#" id="systemCheckBtn"><i class="bi bi-check-circle me-2"></i> 系统检查</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="maintenanceModeToggle"><i class="bi bi-wrench me-2"></i> 切换维护模式</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell"></i>
+                            <span class="badge bg-danger rounded-pill" id="notificationCount">1</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">系统通知</h6></li>
+                            <li><a class="dropdown-item" href="#"><span class="badge bg-warning me-2">建议</span> 系统备份已7天未执行</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">查看所有通知</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 系统设置主区域 -->
+        <section id="settings">
+            <!-- 系统状态概览 -->
+            <div class="row g-4 mb-4">
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">系统状态</h6>
+                                    <h3 class="mb-0">健康</h3>
+                                    <small class="text-success"><i class="bi bi-check-circle"></i> 所有服务运行正常</small>
+                                </div>
+                                <div class="stat-icon bg-success">
+                                    <i class="bi bi-check-circle"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">系统负载</h6>
+                                    <h3 class="mb-0">42%</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-down"></i> 负载正常</small>
+                                </div>
+                                <div class="stat-icon bg-primary">
+                                    <i class="bi bi-speedometer2"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">存储使用</h6>
+                                    <h3 class="mb-0">68%</h3>
+                                    <small class="text-warning"><i class="bi bi-exclamation-triangle"></i> 建议清理</small>
+                                </div>
+                                <div class="stat-icon bg-warning">
+                                    <i class="bi bi-hdd"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">最后备份</h6>
+                                    <h3 class="mb-0">7天前</h3>
+                                    <small class="text-danger"><i class="bi bi-exclamation-triangle"></i> 建议立即备份</small>
+                                </div>
+                                <div class="stat-icon bg-danger">
+                                    <i class="bi bi-clock-history"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 标签页导航 -->
+            <ul class="nav nav-tabs mb-3" id="settingTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="general-tab" data-bs-toggle="tab" data-bs-target="#general" type="button" role="tab">常规设置</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="security-tab" data-bs-toggle="tab" data-bs-target="#security" type="button" role="tab">安全设置</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="backup-tab" data-bs-toggle="tab" data-bs-target="#backup" type="button" role="tab">备份与恢复</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="api-tab" data-bs-toggle="tab" data-bs-target="#api" type="button" role="tab">API设置</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="logs-tab" data-bs-toggle="tab" data-bs-target="#logs" type="button" role="tab">系统日志</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="advanced-tab" data-bs-toggle="tab" data-bs-target="#advanced" type="button" role="tab">高级设置</button>
+                </li>
+            </ul>
+            
+            <!-- 标签页内容 -->
+            <div class="tab-content" id="settingTabsContent">
+                <!-- 常规设置标签页 -->
+                <div class="tab-pane fade show active" id="general" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>常规系统设置</h5>
+                        <button class="btn btn-sm btn-primary" id="saveGeneralSettings">
+                            <i class="bi bi-save"></i> 保存设置
+                        </button>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-info-circle me-2"></i> 系统信息</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <label class="form-label">系统名称</label>
+                                        <input type="text" class="form-control" id="systemName" value="渝车档案管理系统">
+                                        <small class="text-muted">显示在系统标题和登录页面的名称</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">系统版本</label>
+                                        <input type="text" class="form-control" id="systemVersion" value="3.0.1" readonly>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">公司名称</label>
+                                        <input type="text" class="form-control" id="companyName" value="重庆渝车科技有限公司">
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">系统时区</label>
+                                        <select class="form-select" id="systemTimezone">
+                                            <option value="Asia/Shanghai" selected>中国标准时间 (UTC+8)</option>
+                                            <option value="Asia/Hong_Kong">香港时间 (UTC+8)</option>
+                                            <option value="Asia/Tokyo">日本时间 (UTC+9)</option>
+                                            <option value="America/New_York">美国东部时间 (UTC-5)</option>
+                                            <option value="Europe/London">伦敦时间 (UTC+0)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-display me-2"></i> 界面设置</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <label class="form-label">主题颜色</label>
+                                        <div class="d-flex align-items-center">
+                                            <div class="color-picker me-3" style="background-color: #0d6efd;" data-color="#0d6efd"></div>
+                                            <div class="color-picker me-3" style="background-color: #198754;" data-color="#198754"></div>
+                                            <div class="color-picker me-3" style="background-color: #6f42c1;" data-color="#6f42c1"></div>
+                                            <div class="color-picker me-3" style="background-color: #fd7e14;" data-color="#fd7e14"></div>
+                                            <div class="color-picker" style="background-color: #dc3545;" data-color="#dc3545"></div>
+                                        </div>
+                                        <small class="text-muted">选择系统主题颜色</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="darkModeToggle" checked>
+                                            <label class="form-check-label" for="darkModeToggle">启用深色模式</label>
+                                        </div>
+                                        <small class="text-muted">系统界面将使用深色主题</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="sidebarCollapseToggle">
+                                            <label class="form-check-label" for="sidebarCollapseToggle">侧边栏自动收起</label>
+                                        </div>
+                                        <small class="text-muted">当屏幕尺寸较小时自动收起侧边栏</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">每页显示行数</label>
+                                        <select class="form-select" id="rowsPerPage">
+                                            <option value="10">10 行</option>
+                                            <option value="25" selected>25 行</option>
+                                            <option value="50">50 行</option>
+                                            <option value="100">100 行</option>
+                                        </select>
+                                        <small class="text-muted">表格每页显示的数据行数</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-envelope me-2"></i> 邮件设置</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <label class="form-label">SMTP服务器</label>
+                                        <input type="text" class="form-control" id="smtpServer" value="smtp.example.com">
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">SMTP端口</label>
+                                        <input type="number" class="form-control" id="smtpPort" value="587">
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">发件人邮箱</label>
+                                        <input type="email" class="form-control" id="senderEmail" value="noreply@yuche.com">
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="smtpAuthToggle" checked>
+                                            <label class="form-check-label" for="smtpAuthToggle">启用SMTP认证</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="smtpSecureToggle" checked>
+                                            <label class="form-check-label" for="smtpSecureToggle">启用SSL/TLS加密</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <button class="btn btn-sm btn-outline-primary" id="testEmailBtn">
+                                            <i class="bi bi-envelope-check"></i> 测试邮件发送
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-bell me-2"></i> 通知设置</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="emailNotificationsToggle" checked>
+                                            <label class="form-check-label" for="emailNotificationsToggle">启用邮件通知</label>
+                                        </div>
+                                        <small class="text-muted">系统将通过邮件发送重要通知</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="systemNotificationsToggle" checked>
+                                            <label class="form-check-label" for="systemNotificationsToggle">启用系统内通知</label>
+                                        </div>
+                                        <small class="text-muted">在系统内显示通知消息</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">通知类型</label>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="notifyUserRegistration" checked>
+                                            <label class="form-check-label" for="notifyUserRegistration">新用户注册</label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="notifyVehicleAdded" checked>
+                                            <label class="form-check-label" for="notifyVehicleAdded">新车辆添加</label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="notifySystemErrors" checked>
+                                            <label class="form-check-label" for="notifySystemErrors">系统错误</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="notifyBackupComplete">
+                                            <label class="form-check-label" for="notifyBackupComplete">备份完成</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 安全设置标签页 -->
+                <div class="tab-pane fade" id="security" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>安全设置</h5>
+                        <button class="btn btn-sm btn-primary" id="saveSecuritySettings">
+                            <i class="bi bi-save"></i> 保存设置
+                        </button>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="setting-card warning">
+                                <h6 class="mb-3"><i class="bi bi-shield-lock me-2"></i> 身份验证</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <label class="form-label">密码策略</label>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="passwordMinLength" checked>
+                                            <label class="form-check-label" for="passwordMinLength">最小长度: 8个字符</label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="passwordComplexity" checked>
+                                            <label class="form-check-label" for="passwordComplexity">必须包含字母和数字</label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="passwordSpecialChar">
+                                            <label class="form-check-label" for="passwordSpecialChar">必须包含特殊字符</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="passwordExpiry" checked>
+                                            <label class="form-check-label" for="passwordExpiry">密码90天后过期</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">登录失败锁定</label>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <input type="number" class="form-control" id="maxLoginAttempts" value="5" min="1" max="10">
+                                                <small class="text-muted">最大尝试次数</small>
+                                            </div>
+                                            <div class="col-6">
+                                                <input type="number" class="form-control" id="lockoutDuration" value="30" min="1" max="120">
+                                                <small class="text-muted">锁定时间(分钟)</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="twoFactorAuthToggle">
+                                            <label class="form-check-label" for="twoFactorAuthToggle">启用双重认证</label>
+                                        </div>
+                                        <small class="text-muted">管理员登录时需要验证码</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="sessionTimeoutToggle" checked>
+                                            <label class="form-check-label" for="sessionTimeoutToggle">会话超时</label>
+                                        </div>
+                                        <div class="row mt-2">
+                                            <div class="col-8">
+                                                <input type="number" class="form-control" id="sessionTimeout" value="60" min="5" max="480">
+                                            </div>
+                                            <div class="col-4">
+                                                <span class="form-control-plaintext">分钟</span>
+                                            </div>
+                                        </div>
+                                        <small class="text-muted">用户无操作后自动登出的时间</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-eye me-2"></i> 访问控制</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <label class="form-label">IP白名单</label>
+                                        <textarea class="form-control" id="ipWhitelist" rows="3" placeholder="每行一个IP地址或CIDR格式，例如: 192.168.1.0/24">192.168.1.0/24
+10.0.0.0/8</textarea>
+                                        <small class="text-muted">只有列表中的IP地址可以访问系统管理界面</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="maintenanceModeToggle" checked>
+                                            <label class="form-check-label" for="maintenanceModeToggle">启用维护模式</label>
+                                        </div>
+                                        <small class="text-muted">系统维护时只允许管理员访问</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="setting-card danger">
+                                <h6 class="mb-3"><i class="bi bi-file-lock me-2"></i> 数据安全</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="dataEncryptionToggle" checked>
+                                            <label class="form-check-label" for="dataEncryptionToggle">启用数据加密</label>
+                                        </div>
+                                        <small class="text-muted">敏感数据在数据库中加密存储</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="auditLoggingToggle" checked>
+                                            <label class="form-check-label" for="auditLoggingToggle">启用审计日志</label>
+                                        </div>
+                                        <small class="text-muted">记录所有用户的关键操作</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">数据保留策略</label>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <input type="number" class="form-control" id="logRetentionDays" value="365" min="30" max="1095">
+                                                <small class="text-muted">日志保留天数</small>
+                                            </div>
+                                            <div class="col-6">
+                                                <input type="number" class="form-control" id="backupRetentionDays" value="30" min="7" max="365">
+                                                <small class="text-muted">备份保留天数</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <button class="btn btn-sm btn-outline-danger" id="forcePasswordResetBtn">
+                                            <i class="bi bi-key"></i> 强制所有用户修改密码
+                                        </button>
+                                        <small class="text-muted d-block mt-1">所有用户下次登录时必须修改密码</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-file-earmark-text me-2"></i> 安全报告</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span>密码强度检查</span>
+                                            <span class="badge bg-success">通过</span>
+                                        </div>
+                                        <div class="progress progress-thin mb-3">
+                                            <div class="progress-bar bg-success" style="width: 100%"></div>
+                                        </div>
+                                        
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span>SSL证书状态</span>
+                                            <span class="badge bg-success">有效</span>
+                                        </div>
+                                        <div class="progress progress-thin mb-3">
+                                            <div class="progress-bar bg-success" style="width: 100%"></div>
+                                        </div>
+                                        
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span>防火墙状态</span>
+                                            <span class="badge bg-success">启用</span>
+                                        </div>
+                                        <div class="progress progress-thin mb-3">
+                                            <div class="progress-bar bg-success" style="width: 100%"></div>
+                                        </div>
+                                        
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span>最后安全扫描</span>
+                                            <span class="badge bg-warning">7天前</span>
+                                        </div>
+                                        <div class="progress progress-thin">
+                                            <div class="progress-bar bg-warning" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <button class="btn btn-sm btn-outline-primary" id="runSecurityScanBtn">
+                                            <i class="bi bi-shield-check"></i> 运行安全扫描
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary ms-2" id="generateSecurityReportBtn">
+                                            <i class="bi bi-download"></i> 生成安全报告
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 备份与恢复标签页 -->
+                <div class="tab-pane fade" id="backup" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>备份与恢复</h5>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary me-2" id="createBackupBtn">
+                                <i class="bi bi-plus-circle"></i> 创建备份
+                            </button>
+                            <button class="btn btn-sm btn-primary" id="scheduleBackupBtn">
+                                <i class="bi bi-calendar-check"></i> 计划备份
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-cloud-upload me-2"></i> 备份设置</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <label class="form-label">备份类型</label>
+                                        <select class="form-select" id="backupType">
+                                            <option value="full">完整备份</option>
+                                            <option value="incremental" selected>增量备份</option>
+                                            <option value="differential">差异备份</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">备份位置</label>
+                                        <select class="form-select" id="backupLocation">
+                                            <option value="local">本地服务器</option>
+                                            <option value="remote">远程服务器</option>
+                                            <option value="cloud">云存储</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="autoBackupToggle" checked>
+                                            <label class="form-check-label" for="autoBackupToggle">启用自动备份</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">备份频率</label>
+                                        <select class="form-select" id="backupFrequency">
+                                            <option value="daily">每天</option>
+                                            <option value="weekly" selected>每周</option>
+                                            <option value="monthly">每月</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">保留备份数量</label>
+                                        <input type="number" class="form-control" id="backupRetentionCount" value="10" min="1" max="100">
+                                        <small class="text-muted">超过此数量的旧备份将被自动删除</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-cloud-download me-2"></i> 恢复选项</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <label class="form-label">选择备份文件</label>
+                                        <select class="form-select" id="selectBackupFile">
+                                            <option value="">选择备份文件...</option>
+                                            <option value="backup_20251128.zip">backup_20251128.zip (今天)</option>
+                                            <option value="backup_20251121.zip">backup_20251121.zip (7天前)</option>
+                                            <option value="backup_20251114.zip">backup_20251114.zip (14天前)</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">恢复范围</label>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" name="restoreScope" id="restoreFull" checked>
+                                            <label class="form-check-label" for="restoreFull">完整恢复</label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" name="restoreScope" id="restoreDatabase">
+                                            <label class="form-check-label" for="restoreDatabase">仅数据库</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="restoreScope" id="restoreFiles">
+                                            <label class="form-check-label" for="restoreFiles">仅文件</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <button class="btn btn-sm btn-outline-danger w-100" id="restoreBackupBtn">
+                                            <i class="bi bi-arrow-counterclockwise"></i> 恢复备份
+                                        </button>
+                                        <small class="text-muted d-block mt-1">恢复操作将覆盖当前数据，请谨慎操作</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-8">
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-clock-history me-2"></i> 备份历史</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th>备份名称</th>
+                                                    <th>类型</th>
+                                                    <th>大小</th>
+                                                    <th>创建时间</th>
+                                                    <th>状态</th>
+                                                    <th>操作</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>backup_20251128.zip</td>
+                                                    <td><span class="badge bg-primary">完整</span></td>
+                                                    <td>2.4 GB</td>
+                                                    <td>2025-11-28 02:00</td>
+                                                    <td><span class="badge bg-success">成功</span></td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-outline-primary action-btn"><i class="bi bi-download"></i></button>
+                                                        <button class="btn btn-sm btn-outline-danger action-btn"><i class="bi bi-trash"></i></button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>backup_20251121.zip</td>
+                                                    <td><span class="badge bg-info">增量</span></td>
+                                                    <td>356 MB</td>
+                                                    <td>2025-11-21 02:00</td>
+                                                    <td><span class="badge bg-success">成功</span></td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-outline-primary action-btn"><i class="bi bi-download"></i></button>
+                                                        <button class="btn btn-sm btn-outline-danger action-btn"><i class="bi bi-trash"></i></button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>backup_20251114.zip</td>
+                                                    <td><span class="badge bg-info">增量</span></td>
+                                                    <td>412 MB</td>
+                                                    <td>2025-11-14 02:00</td>
+                                                    <td><span class="badge bg-success">成功</span></td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-outline-primary action-btn"><i class="bi bi-download"></i></button>
+                                                        <button class="btn btn-sm btn-outline-danger action-btn"><i class="bi bi-trash"></i></button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>backup_20251107.zip</td>
+                                                    <td><span class="badge bg-primary">完整</span></td>
+                                                    <td>2.1 GB</td>
+                                                    <td>2025-11-07 02:00</td>
+                                                    <td><span class="badge bg-success">成功</span></td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-outline-primary action-btn"><i class="bi bi-download"></i></button>
+                                                        <button class="btn btn-sm btn-outline-danger action-btn"><i class="bi bi-trash"></i></button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>backup_20251101.zip</td>
+                                                    <td><span class="badge bg-warning">差异</span></td>
+                                                    <td>1.2 GB</td>
+                                                    <td>2025-11-01 02:00</td>
+                                                    <td><span class="badge bg-danger">失败</span></td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-outline-primary action-btn"><i class="bi bi-download"></i></button>
+                                                        <button class="btn btn-sm btn-outline-danger action-btn"><i class="bi bi-trash"></i></button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                
+                                <div class="setting-section">
+                                    <h6 class="mb-3">存储空间使用情况</h6>
+                                    <div class="setting-item">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span>备份存储</span>
+                                            <span>6.5 GB / 10 GB</span>
+                                        </div>
+                                        <div class="progress mb-3" style="height: 12px;">
+                                            <div class="progress-bar bg-warning" style="width: 65%"></div>
+                                        </div>
+                                        
+                                        <div class="row">
+                                            <div class="col-4 text-center">
+                                                <div class="mb-2">
+                                                    <small class="text-muted">完整备份</small>
+                                                </div>
+                                                <h5 class="mb-0">2</h5>
+                                            </div>
+                                            <div class="col-4 text-center">
+                                                <div class="mb-2">
+                                                    <small class="text-muted">增量备份</small>
+                                                </div>
+                                                <h5 class="mb-0">8</h5>
+                                            </div>
+                                            <div class="col-4 text-center">
+                                                <div class="mb-2">
+                                                    <small class="text-muted">失败备份</small>
+                                                </div>
+                                                <h5 class="mb-0">1</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- API设置标签页 -->
+                <div class="tab-pane fade" id="api" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>API接口设置</h5>
+                        <button class="btn btn-sm btn-primary" id="saveApiSettings">
+                            <i class="bi bi-save"></i> 保存设置
+                        </button>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-plug me-2"></i> API配置</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="apiEnabledToggle" checked>
+                                            <label class="form-check-label" for="apiEnabledToggle">启用API接口</label>
+                                        </div>
+                                        <small class="text-muted">允许外部系统通过API访问数据</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">API版本</label>
+                                        <select class="form-select" id="apiVersion">
+                                            <option value="v1">v1 (已弃用)</option>
+                                            <option value="v2" selected>v2 (当前)</option>
+                                            <option value="v3">v3 (测试版)</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">API基础路径</label>
+                                        <input type="text" class="form-control" id="apiBasePath" value="/api/v2">
+                                        <small class="text-muted">API接口的基础URL路径</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">请求频率限制</label>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <input type="number" class="form-control" id="apiRateLimit" value="100" min="10" max="1000">
+                                                <small class="text-muted">每分钟请求数</small>
+                                            </div>
+                                            <div class="col-6">
+                                                <input type="number" class="form-control" id="apiBurstLimit" value="20" min="5" max="100">
+                                                <small class="text-muted">每秒突发请求数</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">响应格式</label>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="responseFormat" id="formatJson" checked>
+                                            <label class="form-check-label" for="formatJson">JSON</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="responseFormat" id="formatXml">
+                                            <label class="form-check-label" for="formatXml">XML</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-key me-2"></i> API密钥管理</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <label class="form-label">当前API密钥</label>
+                                        <div class="api-key-display mb-2">
+                                            eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlRlc3QgS2V5IiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+                                        </div>
+                                        <div class="d-flex">
+                                            <button class="btn btn-sm btn-outline-primary me-2" id="copyApiKeyBtn">
+                                                <i class="bi bi-clipboard"></i> 复制密钥
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-warning" id="regenerateApiKeyBtn">
+                                                <i class="bi bi-arrow-clockwise"></i> 重新生成
+                                            </button>
+                                        </div>
+                                        <small class="text-muted">重新生成密钥将使现有密钥失效</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">密钥有效期</label>
+                                        <select class="form-select" id="apiKeyExpiry">
+                                            <option value="30">30天</option>
+                                            <option value="90" selected>90天</option>
+                                            <option value="180">180天</option>
+                                            <option value="365">365天</option>
+                                            <option value="never">永不过期</option>
+                                        </select>
+                                        <small class="text-muted">API密钥的有效期限</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">密钥权限</label>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="apiReadPermission" checked>
+                                            <label class="form-check-label" for="apiReadPermission">读取权限</label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="apiWritePermission">
+                                            <label class="form-check-label" for="apiWritePermission">写入权限</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="apiAdminPermission">
+                                            <label class="form-check-label" for="apiAdminPermission">管理权限</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-shield-check me-2"></i> API安全</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="apiAuthRequiredToggle" checked>
+                                            <label class="form-check-label" for="apiAuthRequiredToggle">需要身份验证</label>
+                                        </div>
+                                        <small class="text-muted">所有API请求都需要有效的API密钥</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="apiCorsToggle" checked>
+                                            <label class="form-check-label" for="apiCorsToggle">启用CORS</label>
+                                        </div>
+                                        <small class="text-muted">允许跨域资源共享</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">允许的域名</label>
+                                        <textarea class="form-control" id="allowedOrigins" rows="3" placeholder="每行一个域名，例如: https://example.com">https://yuche.com
+https://admin.yuche.com
+http://localhost:3000</textarea>
+                                        <small class="text-muted">只有列表中的域名可以访问API</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">IP访问限制</label>
+                                        <textarea class="form-control" id="apiIpWhitelist" rows="3" placeholder="每行一个IP地址或CIDR格式">192.168.1.0/24
+10.0.0.0/8</textarea>
+                                        <small class="text-muted">只有列表中的IP地址可以访问API</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <button class="btn btn-sm btn-outline-primary" id="testApiConnectionBtn">
+                                            <i class="bi bi-plug"></i> 测试API连接
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary ms-2" id="viewApiDocsBtn">
+                                            <i class="bi bi-file-text"></i> 查看API文档
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-graph-up me-2"></i> API使用统计</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <div class="row text-center">
+                                            <div class="col-4">
+                                                <div class="mb-2">
+                                                    <small class="text-muted">今日请求</small>
+                                                </div>
+                                                <h4 class="mb-0">1,245</h4>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="mb-2">
+                                                    <small class="text-muted">本月请求</small>
+                                                </div>
+                                                <h4 class="mb-0">24,568</h4>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="mb-2">
+                                                    <small class="text-muted">活跃密钥</small>
+                                                </div>
+                                                <h4 class="mb-0">8</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span>请求成功率</span>
+                                            <span>98.7%</span>
+                                        </div>
+                                        <div class="progress mb-3" style="height: 12px;">
+                                            <div class="progress-bar bg-success" style="width: 98.7%"></div>
+                                        </div>
+                                        
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span>平均响应时间</span>
+                                            <span>128ms</span>
+                                        </div>
+                                        <div class="progress mb-3" style="height: 12px;">
+                                            <div class="progress-bar bg-info" style="width: 85%"></div>
+                                        </div>
+                                        
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span>错误率</span>
+                                            <span>1.3%</span>
+                                        </div>
+                                        <div class="progress" style="height: 12px;">
+                                            <div class="progress-bar bg-danger" style="width: 1.3%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <button class="btn btn-sm btn-outline-primary w-100" id="viewApiAnalyticsBtn">
+                                            <i class="bi bi-bar-chart"></i> 查看详细统计
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 系统日志标签页 -->
+                <div class="tab-pane fade" id="logs" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>系统日志</h5>
+                        <div>
+                            <button class="btn btn-sm btn-outline-secondary me-2" id="exportLogsBtn">
+                                <i class="bi bi-download"></i> 导出日志
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" id="clearLogsBtn">
+                                <i class="bi bi-trash"></i> 清除日志
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-filter me-2"></i> 日志筛选</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <label class="form-label">日志级别</label>
+                                        <select class="form-select" id="logLevelFilter">
+                                            <option value="all">全部级别</option>
+                                            <option value="info" selected>信息</option>
+                                            <option value="warning">警告</option>
+                                            <option value="error">错误</option>
+                                            <option value="debug">调试</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">时间范围</label>
+                                        <select class="form-select" id="logTimeRange">
+                                            <option value="today">今天</option>
+                                            <option value="week" selected>最近7天</option>
+                                            <option value="month">最近30天</option>
+                                            <option value="all">全部时间</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">日志类型</label>
+                                        <select class="form-select" id="logTypeFilter">
+                                            <option value="all">全部类型</option>
+                                            <option value="system">系统日志</option>
+                                            <option value="user">用户操作</option>
+                                            <option value="security">安全日志</option>
+                                            <option value="api">API日志</option>
+                                            <option value="database">数据库日志</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">搜索关键词</label>
+                                        <input type="text" class="form-control" id="logSearchKeyword" placeholder="输入关键词搜索...">
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <button class="btn btn-sm btn-primary w-100" id="applyLogFilterBtn">
+                                            <i class="bi bi-funnel"></i> 应用筛选
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-pie-chart me-2"></i> 日志统计</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <div class="row text-center">
+                                            <div class="col-4">
+                                                <div class="mb-2">
+                                                    <small class="text-muted">信息</small>
+                                                </div>
+                                                <h4 class="mb-0">1,245</h4>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="mb-2">
+                                                    <small class="text-muted">警告</small>
+                                                </div>
+                                                <h4 class="mb-0">42</h4>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="mb-2">
+                                                    <small class="text-muted">错误</small>
+                                                </div>
+                                                <h4 class="mb-0">8</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span>日志文件大小</span>
+                                            <span>2.4 GB</span>
+                                        </div>
+                                        <div class="progress mb-3" style="height: 12px;">
+                                            <div class="progress-bar bg-warning" style="width: 80%"></div>
+                                        </div>
+                                        
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span>日志保留天数</span>
+                                            <span>365 天</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <button class="btn btn-sm btn-outline-primary w-100" id="viewLogStatsBtn">
+                                            <i class="bi bi-bar-chart"></i> 查看详细统计
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-8">
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-file-text me-2"></i> 日志内容</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="log-entries-container custom-scrollbar" style="max-height: 500px; overflow-y: auto;">
+                                        <div class="log-entry info">
+                                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                                <span class="badge bg-info">信息</span>
+                                                <small class="text-muted">2025-11-28 14:30:22</small>
+                                            </div>
+                                            <p class="mb-1">用户 "张三" 登录成功</p>
+                                            <small class="text-muted">IP: 192.168.1.101 | 设备: Chrome/Windows</small>
+                                        </div>
+                                        
+                                        <div class="log-entry warning">
+                                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                                <span class="badge bg-warning">警告</span>
+                                                <small class="text-muted">2025-11-28 14:25:15</small>
+                                            </div>
+                                            <p class="mb-1">数据库连接池使用率超过80%</p>
+                                            <small class="text-muted">当前连接数: 48/60</small>
+                                        </div>
+                                        
+                                        <div class="log-entry error">
+                                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                                <span class="badge bg-danger">错误</span>
+                                                <small class="text-muted">2025-11-28 14:18:33</small>
+                                            </div>
+                                            <p class="mb-1">API请求处理失败: 无效的API密钥</p>
+                                            <small class="text-muted">请求路径: /api/v2/vehicles | IP: 203.0.113.45</small>
+                                        </div>
+                                        
+                                        <div class="log-entry success">
+                                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                                <span class="badge bg-success">成功</span>
+                                                <small class="text-muted">2025-11-28 14:10:05</small>
+                                            </div>
+                                            <p class="mb-1">每日备份任务执行成功</p>
+                                            <small class="text-muted">备份文件: backup_20251128.zip | 大小: 2.4 GB</small>
+                                        </div>
+                                        
+                                        <div class="log-entry info">
+                                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                                <span class="badge bg-info">信息</span>
+                                                <small class="text-muted">2025-11-28 13:55:42</small>
+                                            </div>
+                                            <p class="mb-1">用户 "李四" 添加了新车辆</p>
+                                            <small class="text-muted">车辆: 宝马3系 2021款 | VIN: LBV5S3108MSC12345</small>
+                                        </div>
+                                        
+                                        <div class="log-entry warning">
+                                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                                <span class="badge bg-warning">警告</span>
+                                                <small class="text-muted">2025-11-28 13:30:18</small>
+                                            </div>
+                                            <p class="mb-1">磁盘空间使用率超过85%</p>
+                                            <small class="text-muted">当前使用: 85.2 GB / 100 GB</small>
+                                        </div>
+                                        
+                                        <div class="log-entry info">
+                                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                                <span class="badge bg-info">信息</span>
+                                                <small class="text-muted">2025-11-28 12:45:27</small>
+                                            </div>
+                                            <p class="mb-1">系统服务重启完成</p>
+                                            <small class="text-muted">所有服务运行正常 | 重启耗时: 2分15秒</small>
+                                        </div>
+                                        
+                                        <div class="log-entry error">
+                                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                                <span class="badge bg-danger">错误</span>
+                                                <small class="text-muted">2025-11-28 12:20:55</small>
+                                            </div>
+                                            <p class="mb-1">外部API调用失败: 连接超时</p>
+                                            <small class="text-muted">API端点: https://external-api.example.com/data | 超时: 30秒</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="setting-section">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="text-muted">
+                                            显示 1 到 8 项，共 1,245 项
+                                        </div>
+                                        <nav aria-label="日志分页">
+                                            <ul class="pagination mb-0">
+                                                <li class="page-item disabled">
+                                                    <a class="page-link" href="#" tabindex="-1">上一页</a>
+                                                </li>
+                                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                                <li class="page-item">
+                                                    <a class="page-link" href="#">下一页</a>
+                                                </li>
+                                            </ul>
+                                        </nav>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 高级设置标签页 -->
+                <div class="tab-pane fade" id="advanced" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>高级设置</h5>
+                        <div>
+                            <button class="btn btn-sm btn-outline-secondary me-2" id="resetSettingsBtn">
+                                <i class="bi bi-arrow-clockwise"></i> 重置设置
+                            </button>
+                            <button class="btn btn-sm btn-primary" id="saveAdvancedSettings">
+                                <i class="bi bi-save"></i> 保存设置
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>警告:</strong> 高级设置仅供有经验的系统管理员使用。错误的配置可能导致系统不可用。
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="setting-card danger">
+                                <h6 class="mb-3"><i class="bi bi-database me-2"></i> 数据库设置</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <label class="form-label">数据库类型</label>
+                                        <select class="form-select" id="databaseType">
+                                            <option value="mysql">MySQL</option>
+                                            <option value="postgresql" selected>PostgreSQL</option>
+                                            <option value="sqlserver">SQL Server</option>
+                                            <option value="oracle">Oracle</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">连接池大小</label>
+                                        <input type="number" class="form-control" id="connectionPoolSize" value="50" min="10" max="200">
+                                        <small class="text-muted">数据库连接池的最大连接数</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">查询超时时间</label>
+                                        <div class="row">
+                                            <div class="col-8">
+                                                <input type="number" class="form-control" id="queryTimeout" value="30" min="5" max="300">
+                                            </div>
+                                            <div class="col-4">
+                                                <span class="form-control-plaintext">秒</span>
+                                            </div>
+                                        </div>
+                                        <small class="text-muted">数据库查询的最大执行时间</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="queryLoggingToggle">
+                                            <label class="form-check-label" for="queryLoggingToggle">启用SQL查询日志</label>
+                                        </div>
+                                        <small class="text-muted">记录所有SQL查询语句（影响性能）</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <button class="btn btn-sm btn-outline-danger" id="testDbConnectionBtn">
+                                            <i class="bi bi-database-check"></i> 测试数据库连接
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary ms-2" id="optimizeDbBtn">
+                                            <i class="bi bi-gear"></i> 优化数据库
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-cpu me-2"></i> 性能设置</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <label class="form-label">缓存类型</label>
+                                        <select class="form-select" id="cacheType">
+                                            <option value="memory">内存缓存</option>
+                                            <option value="redis" selected>Redis缓存</option>
+                                            <option value="memcached">Memcached缓存</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">缓存有效期</label>
+                                        <div class="row">
+                                            <div class="col-8">
+                                                <input type="number" class="form-control" id="cacheExpiry" value="3600" min="60" max="86400">
+                                            </div>
+                                            <div class="col-4">
+                                                <span class="form-control-plaintext">秒</span>
+                                            </div>
+                                        </div>
+                                        <small class="text-muted">缓存数据的有效期</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="gzipCompressionToggle" checked>
+                                            <label class="form-check-label" for="gzipCompressionToggle">启用GZIP压缩</label>
+                                        </div>
+                                        <small class="text-muted">压缩HTTP响应以减少带宽使用</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="http2Toggle" checked>
+                                            <label class="form-check-label" for="http2Toggle">启用HTTP/2协议</label>
+                                        </div>
+                                        <small class="text-muted">使用HTTP/2协议提高性能</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <button class="btn btn-sm btn-outline-primary" id="clearCacheBtn">
+                                            <i class="bi bi-trash"></i> 清除系统缓存
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary ms-2" id="runPerformanceTestBtn">
+                                            <i class="bi bi-speedometer2"></i> 运行性能测试
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="setting-card">
+                                <h6 class="mb-3"><i class="bi bi-code-slash me-2"></i> 自定义配置</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <label class="form-label">自定义CSS</label>
+                                        <div class="code-editor" id="customCssEditor" contenteditable="true">/* 自定义CSS代码 */
+/* 示例: 修改侧边栏颜色 */
+.sidebar {
+  background: linear-gradient(180deg, #2c3e50 0%, #3498db 100%);
+}
+
+/* 示例: 修改按钮样式 */
+.btn-primary {
+  background-color: #e74c3c;
+  border-color: #e74c3c;
+}
+
+.btn-primary:hover {
+  background-color: #c0392b;
+  border-color: #c0392b;
+}</div>
+                                        <small class="text-muted">自定义系统界面样式</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <label class="form-label">自定义JavaScript</label>
+                                        <div class="code-editor" id="customJsEditor" contenteditable="true">/* 自定义JavaScript代码 */
+// 示例: 页面加载完成后执行
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('渝车档案管理系统已加载');
+  
+  // 添加自定义功能
+  // 例如: 在控制台显示欢迎信息
+  console.log('欢迎使用渝车档案管理系统');
+  
+  // 例如: 修改页面标题
+  // document.title = '渝车档案 - 我的管理系统';
+});</div>
+                                        <small class="text-muted">自定义系统行为和功能</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <button class="btn btn-sm btn-outline-primary" id="saveCustomCodeBtn">
+                                            <i class="bi bi-save"></i> 保存自定义代码
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary ms-2" id="resetCustomCodeBtn">
+                                            <i class="bi bi-arrow-clockwise"></i> 重置自定义代码
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-card warning">
+                                <h6 class="mb-3"><i class="bi bi-exclamation-octagon me-2"></i> 危险操作</h6>
+                                
+                                <div class="setting-section">
+                                    <div class="setting-item">
+                                        <button class="btn btn-sm btn-outline-danger w-100 mb-2" id="resetSystemBtn">
+                                            <i class="bi bi-arrow-counterclockwise"></i> 重置系统到出厂设置
+                                        </button>
+                                        <small class="text-muted">将清除所有用户数据和自定义设置</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <button class="btn btn-sm btn-outline-danger w-100 mb-2" id="deleteAllDataBtn">
+                                            <i class="bi bi-trash"></i> 删除所有数据
+                                        </button>
+                                        <small class="text-muted">将删除所有车辆、记录和用户数据</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <button class="btn btn-sm btn-outline-danger w-100" id="uninstallSystemBtn">
+                                            <i class="bi bi-x-octagon"></i> 卸载系统
+                                        </button>
+                                        <small class="text-muted">将完全卸载系统，此操作不可逆</small>
+                                    </div>
+                                    
+                                    <div class="setting-item">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="confirmDangerousOperation">
+                                            <label class="form-check-label text-danger" for="confirmDangerousOperation">
+                                                我了解这些操作的后果并确认执行
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="mb-0"><i class="bi bi-c-circle"></i> 2025 渝车档案 - 基于区块链的智能网联汽车全生命周期信用档案平台</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <p class="mb-0">文档版本: V3.0 | 编写团队: 字节工坊 | 日期: 2025年11月28日</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- 自定义JavaScript -->
+     <script src="../js/VehicleManagement.js"></script>
+   
+</body>
+</html>

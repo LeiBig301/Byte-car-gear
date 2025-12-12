@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>渝车档案 - 节点管理系统</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 自定义CSS -->
+    <link rel="stylesheet" href="../css/NodeManagement.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 class="mb-0"><i class="bi bi-diagram-3"></i> 渝车档案</h3>
+            <p class="text-muted mb-0">节点管理系统</p>
+        </div>
+        
+  <ul class="nav flex-column">
+    <li class="nav-item">
+        <a class="nav-link" href="VehicleManagement.html">
+            <i class="bi bi-speedometer2"></i> 仪表盘
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="VehicleManagement.html#vehicles">
+            <i class="bi bi-truck"></i> 车辆管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="RecordManagement.html">
+            <i class="bi bi-file-text"></i> 记录管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" href="NodeManagement.html">
+            <i class="bi bi-diagram-3"></i> 节点管理
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="user.html">
+            <i class="bi bi-people"></i> 用户管理
+        </a>
+    </li>
+    <li class="nav-item mt-4">
+        <a class="nav-link" href="SystemSettings.html">
+            <i class="bi bi-gear"></i> 系统设置
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="LogOut.html">
+            <i class="bi bi-box-arrow-right"></i> 退出登录
+        </a>
+    </li>
+</ul>
+        
+        <div class="sidebar-footer mt-5 px-3">
+            <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                    <img src="https://ui-avatars.com/api/?name=节点管理员&background=0D8ABC&color=fff" class="rounded-circle" width="40" height="40" alt="管理员头像">
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h6 class="mb-0">节点管理员</h6>
+                    <small class="text-muted">网络管理员</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <div class="main-content" id="mainContent">
+        <!-- 顶部导航栏 -->
+        <nav class="navbar navbar-expand-lg navbar-custom mb-4">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" id="sidebarToggle">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="d-flex align-items-center">
+                    <h4 class="mb-0">节点管理</h4>
+                    <span class="badge bg-primary ms-3">版本 2.1</span>
+                </div>
+                
+                <div class="d-flex align-items-center">
+                    <div class="input-group me-3" style="width: 300px;">
+                        <input type="text" class="form-control" id="nodeSearch" placeholder="搜索节点ID、IP或名称...">
+                        <button class="btn btn-outline-secondary" type="button" id="searchBtn">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="dropdown me-3">
+                        <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-filter"></i> 筛选
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">节点状态</h6></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="all">全部节点</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="online">在线节点</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="offline">离线节点</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="warning">警告节点</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">节点类型</h6></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="validator">验证节点</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="full">全节点</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="light">轻节点</a></li>
+                            <li><a class="dropdown-item filter-option" href="#" data-filter="archive">归档节点</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell"></i>
+                            <span class="badge bg-danger rounded-pill" id="notificationCount">3</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">节点通知</h6></li>
+                            <li><a class="dropdown-item" href="#"><span class="badge bg-danger me-2">高</span> 节点 N-003 离线</a></li>
+                            <li><a class="dropdown-item" href="#"><span class="badge bg-warning me-2">中</span> 节点 N-007 高负载</a></li>
+                            <li><a class="dropdown-item" href="#"><span class="badge bg-info me-2">低</span> 节点 N-012 同步延迟</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">查看所有通知</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 节点管理主区域 -->
+        <section id="nodes">
+            <!-- 统计卡片 -->
+            <div class="row g-4 mb-4">
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">总节点数</h6>
+                                    <h3 class="mb-0" id="totalNodes">24</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up"></i> 新增2个节点</small>
+                                </div>
+                                <div class="stat-icon bg-primary">
+                                    <i class="bi bi-server"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">在线节点</h6>
+                                    <h3 class="mb-0" id="onlineNodes">19</h3>
+                                    <small class="text-success"><i class="bi bi-check-circle"></i> 79% 在线率</small>
+                                </div>
+                                <div class="stat-icon bg-success">
+                                    <i class="bi bi-wifi"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">离线节点</h6>
+                                    <h3 class="mb-0" id="offlineNodes">3</h3>
+                                    <small class="text-danger"><i class="bi bi-exclamation-triangle"></i> 需要关注</small>
+                                </div>
+                                <div class="stat-icon bg-danger">
+                                    <i class="bi bi-wifi-off"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-md-6">
+                    <div class="card stat-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">网络负载</h6>
+                                    <h3 class="mb-0" id="networkLoad">68%</h3>
+                                    <small class="text-warning"><i class="bi bi-graph-up"></i> 中等负载</small>
+                                </div>
+                                <div class="stat-icon bg-warning">
+                                    <i class="bi bi-speedometer2"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 标签页导航 -->
+            <ul class="nav nav-tabs mb-3" id="nodeTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="list-tab" data-bs-toggle="tab" data-bs-target="#list" type="button" role="tab">节点列表</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="grid-tab" data-bs-toggle="tab" data-bs-target="#grid" type="button" role="tab">卡片视图</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="topology-tab" data-bs-toggle="tab" data-bs-target="#topology" type="button" role="tab">网络拓扑</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="performance-tab" data-bs-toggle="tab" data-bs-target="#performance" type="button" role="tab">性能监控</button>
+                </li>
+            </ul>
+            
+            <!-- 标签页内容 -->
+            <div class="tab-content" id="nodeTabsContent">
+                <!-- 节点列表标签页 -->
+                <div class="tab-pane fade show active" id="list" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>区块链网络节点列表</h5>
+                        <div class="d-flex">
+                            <button class="btn btn-sm btn-outline-primary me-2" id="refreshNodes">
+                                <i class="bi bi-arrow-clockwise"></i> 刷新
+                            </button>
+                            <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addNodeModal">
+                                <i class="bi bi-plus-circle"></i> 添加节点
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="nodesTable">
+                                <thead>
+                                    <tr>
+                                        <th width="50">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="selectAllNodes">
+                                            </div>
+                                        </th>
+                                        <th>节点ID</th>
+                                        <th>节点名称</th>
+                                        <th>类型</th>
+                                        <th>状态</th>
+                                        <th>IP地址</th>
+                                        <th>位置</th>
+                                        <th>区块高度</th>
+                                        <th>同步状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="nodesTableBody">
+                                    <!-- 节点数据将通过JavaScript动态加载 -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- 分页 -->
+                        <div class="d-flex justify-content-between align-items-center p-3 border-top">
+                            <div class="text-muted">
+                                显示 <span id="nodesStart">1</span> 到 <span id="nodesEnd">10</span> 项，共 <span id="nodesTotal">24</span> 项
+                            </div>
+                            <nav aria-label="节点列表分页">
+                                <ul class="pagination mb-0" id="nodesPagination">
+                                    <!-- 分页将通过JavaScript动态生成 -->
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 卡片视图标签页 -->
+                <div class="tab-pane fade" id="grid" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>节点卡片视图</h5>
+                        <div class="btn-group" role="group">
+                            <input type="radio" class="btn-check" name="viewMode" id="viewCompact" autocomplete="off" checked>
+                            <label class="btn btn-outline-secondary" for="viewCompact">紧凑</label>
+                            
+                            <input type="radio" class="btn-check" name="viewMode" id="viewDetailed" autocomplete="off">
+                            <label class="btn btn-outline-secondary" for="viewDetailed">详细</label>
+                        </div>
+                    </div>
+                    
+                    <div class="card-grid" id="nodeCardsContainer">
+                        <!-- 节点卡片将通过JavaScript动态加载 -->
+                    </div>
+                </div>
+                
+                <!-- 网络拓扑标签页 -->
+                <div class="tab-pane fade" id="topology" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>区块链网络拓扑图</h5>
+                        <div class="btn-group" role="group">
+                            <button class="btn btn-sm btn-outline-secondary" id="autoLayoutBtn">
+                                <i class="bi bi-diagram-3"></i> 自动布局
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="resetViewBtn">
+                                <i class="bi bi-arrow-counterclockwise"></i> 重置视图
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="fullscreenBtn">
+                                <i class="bi bi-arrows-fullscreen"></i> 全屏
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="network-topology-container" id="topologyContainer">
+                        <!-- 网络拓扑图将通过JavaScript动态生成 -->
+                        <div class="text-center text-muted mt-5 pt-5">
+                            <i class="bi bi-diagram-3 display-1"></i>
+                            <h5 class="mt-3">正在加载网络拓扑...</h5>
+                            <p>可视化展示区块链网络中所有节点的连接关系</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-3">
+                            <div class="d-flex align-items-center">
+                                <div class="node-status-indicator node-status-online me-2"></div>
+                                <span>在线节点</span>
+                                <span class="badge bg-success ms-2">19</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="d-flex align-items-center">
+                                <div class="node-status-indicator node-status-offline me-2"></div>
+                                <span>离线节点</span>
+                                <span class="badge bg-danger ms-2">3</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="d-flex align-items-center">
+                                <div class="node-status-indicator node-status-warning me-2"></div>
+                                <span>警告节点</span>
+                                <span class="badge bg-warning ms-2">2</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-link-45deg text-primary me-2"></i>
+                                <span>连接数</span>
+                                <span class="badge bg-primary ms-2">42</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 性能监控标签页 -->
+                <div class="tab-pane fade" id="performance" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>节点性能监控</h5>
+                        <div class="d-flex">
+                            <select class="form-select form-select-sm me-2" style="width: auto;" id="timeRangeSelect">
+                                <option value="1h">最近1小时</option>
+                                <option value="6h" selected>最近6小时</option>
+                                <option value="24h">最近24小时</option>
+                                <option value="7d">最近7天</option>
+                            </select>
+                            <button class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-download"></i> 导出数据
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-4">
+                        <div class="col-xl-6">
+                            <div class="chart-container">
+                                <h6>CPU使用率趋势</h6>
+                                <div class="node-performance-chart" id="cpuChart"></div>
+                                <div class="row mt-2 text-center">
+                                    <div class="col-4">
+                                        <small class="text-muted">平均</small>
+                                        <h5 class="mb-0">42%</h5>
+                                    </div>
+                                    <div class="col-4">
+                                        <small class="text-muted">最高</small>
+                                        <h5 class="mb-0">78%</h5>
+                                    </div>
+                                    <div class="col-4">
+                                        <small class="text-muted">最低</small>
+                                        <h5 class="mb-0">18%</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-6">
+                            <div class="chart-container">
+                                <h6>内存使用率趋势</h6>
+                                <div class="node-performance-chart" id="memoryChart"></div>
+                                <div class="row mt-2 text-center">
+                                    <div class="col-4">
+                                        <small class="text-muted">平均</small>
+                                        <h5 class="mb-0">56%</h5>
+                                    </div>
+                                    <div class="col-4">
+                                        <small class="text-muted">最高</small>
+                                        <h5 class="mb-0">89%</h5>
+                                    </div>
+                                    <div class="col-4">
+                                        <small class="text-muted">最低</small>
+                                        <h5 class="mb-0">32%</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-6">
+                            <div class="chart-container">
+                                <h6>网络流量 (Mbps)</h6>
+                                <div class="node-performance-chart" id="networkChart"></div>
+                                <div class="row mt-2 text-center">
+                                    <div class="col-4">
+                                        <small class="text-muted">流入</small>
+                                        <h5 class="mb-0">124</h5>
+                                    </div>
+                                    <div class="col-4">
+                                        <small class="text-muted">流出</small>
+                                        <h5 class="mb-0">98</h5>
+                                    </div>
+                                    <div class="col-4">
+                                        <small class="text-muted">总计</small>
+                                        <h5 class="mb-0">222</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-6">
+                            <div class="chart-container">
+                                <h6>磁盘I/O (MB/s)</h6>
+                                <div class="node-performance-chart" id="diskChart"></div>
+                                <div class="row mt-2 text-center">
+                                    <div class="col-4">
+                                        <small class="text-muted">读取</small>
+                                        <h5 class="mb-0">45</h5>
+                                    </div>
+                                    <div class="col-4">
+                                        <small class="text-muted">写入</small>
+                                        <h5 class="mb-0">32</h5>
+                                    </div>
+                                    <div class="col-4">
+                                        <small class="text-muted">延迟</small>
+                                        <h5 class="mb-0">8ms</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h6>节点性能排行榜</h6>
+                        <div class="table-container">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>节点</th>
+                                            <th>CPU使用率</th>
+                                            <th>内存使用率</th>
+                                            <th>网络延迟</th>
+                                            <th>区块同步</th>
+                                            <th>健康度</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="node-status-indicator node-status-online me-2"></div>
+                                                    <div>
+                                                        <div class="fw-medium">N-001 (主节点)</div>
+                                                        <small class="text-muted">192.168.1.101</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="progress progress-thin flex-grow-1 me-2">
+                                                        <div class="progress-bar bg-success" style="width: 32%"></div>
+                                                    </div>
+                                                    <span>32%</span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="progress progress-thin flex-grow-1 me-2">
+                                                        <div class="progress-bar bg-info" style="width: 48%"></div>
+                                                    </div>
+                                                    <span>48%</span>
+                                                </div>
+                                            </td>
+                                            <td><span class="badge bg-success">12ms</span></td>
+                                            <td><span class="badge bg-success">100%</span></td>
+                                            <td><span class="badge bg-success">优秀</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="node-status-indicator node-status-online me-2"></div>
+                                                    <div>
+                                                        <div class="fw-medium">N-002 (验证节点)</div>
+                                                        <small class="text-muted">192.168.1.102</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="progress progress-thin flex-grow-1 me-2">
+                                                        <div class="progress-bar bg-success" style="width: 41%"></div>
+                                                    </div>
+                                                    <span>41%</span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="progress progress-thin flex-grow-1 me-2">
+                                                        <div class="progress-bar bg-info" style="width: 52%"></div>
+                                                    </div>
+                                                    <span>52%</span>
+                                                </div>
+                                            </td>
+                                            <td><span class="badge bg-success">18ms</span></td>
+                                            <td><span class="badge bg-success">100%</span></td>
+                                            <td><span class="badge bg-success">优秀</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="node-status-indicator node-status-warning me-2"></div>
+                                                    <div>
+                                                        <div class="fw-medium">N-007 (全节点)</div>
+                                                        <small class="text-muted">192.168.1.107</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="progress progress-thin flex-grow-1 me-2">
+                                                        <div class="progress-bar bg-warning" style="width: 78%"></div>
+                                                    </div>
+                                                    <span>78%</span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="progress progress-thin flex-grow-1 me-2">
+                                                        <div class="progress-bar bg-warning" style="width: 82%"></div>
+                                                    </div>
+                                                    <span>82%</span>
+                                                </div>
+                                            </td>
+                                            <td><span class="badge bg-warning">56ms</span></td>
+                                            <td><span class="badge bg-warning">87%</span></td>
+                                            <td><span class="badge bg-warning">警告</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="node-status-indicator node-status-offline me-2"></div>
+                                                    <div>
+                                                        <div class="fw-medium">N-003 (归档节点)</div>
+                                                        <small class="text-muted">192.168.1.103</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="progress progress-thin flex-grow-1 me-2">
+                                                        <div class="progress-bar bg-secondary" style="width: 0%"></div>
+                                                    </div>
+                                                    <span>0%</span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="progress progress-thin flex-grow-1 me-2">
+                                                        <div class="progress-bar bg-secondary" style="width: 0%"></div>
+                                                    </div>
+                                                    <span>0%</span>
+                                                </div>
+                                            </td>
+                                            <td><span class="badge bg-danger">超时</span></td>
+                                            <td><span class="badge bg-danger">0%</span></td>
+                                            <td><span class="badge bg-danger">离线</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新增节点模态框 -->
+        <div class="modal fade" id="addNodeModal" tabindex="-1" aria-labelledby="addNodeModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addNodeModalLabel">添加新节点</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="addNodeForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="nodeName" class="form-label">节点名称 <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="nodeName" placeholder="例如：重庆主节点" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="nodeType" class="form-label">节点类型 <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="nodeType" required>
+                                            <option value="">选择节点类型</option>
+                                            <option value="validator">验证节点</option>
+                                            <option value="full">全节点</option>
+                                            <option value="light">轻节点</option>
+                                            <option value="archive">归档节点</option>
+                                            <option value="gateway">网关节点</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="nodeIP" class="form-label">IP地址 <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="nodeIP" placeholder="例如：192.168.1.100" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="nodePort" class="form-label">端口号 <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control" id="nodePort" placeholder="例如：8545" value="8545" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="nodeLocation" class="form-label">地理位置</label>
+                                        <select class="form-select" id="nodeLocation">
+                                            <option value="">选择位置</option>
+                                            <option value="chongqing">重庆</option>
+                                            <option value="beijing">北京</option>
+                                            <option value="shanghai">上海</option>
+                                            <option value="guangzhou">广州</option>
+                                            <option value="chengdu">成都</option>
+                                            <option value="other">其他</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="nodeDescription" class="form-label">节点描述</label>
+                                        <textarea class="form-control" id="nodeDescription" rows="3" placeholder="节点的用途和描述信息..."></textarea>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="nodeConfig" class="form-label">配置文件</label>
+                                        <input type="file" class="form-control" id="nodeConfig">
+                                        <small class="text-muted">支持JSON、YAML格式的节点配置文件</small>
+                                    </div>
+                                    
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" id="autoDeploy" checked>
+                                        <label class="form-check-label" for="autoDeploy">
+                                            自动部署（添加后自动启动节点服务）
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle me-2"></i>
+                                添加节点后，系统将自动生成节点密钥对和区块链网络连接配置。
+                            </div>
+                            
+                            <div class="d-flex justify-content-end">
+                                <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">取消</button>
+                                <button type="submit" class="btn btn-primary">添加节点</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 节点详情模态框 -->
+        <div class="modal fade" id="nodeDetailModal" tabindex="-1" aria-labelledby="nodeDetailModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="nodeDetailModalLabel">节点详情</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                    </div>
+                    <div class="modal-body" id="nodeDetailContent">
+                        <!-- 节点详情将通过JavaScript动态加载 -->
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                        <button type="button" class="btn btn-primary" id="editNodeBtn">编辑节点</button>
+                        <button type="button" class="btn btn-outline-danger" id="deleteNodeBtn">删除节点</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="mb-0"><i class="bi bi-c-circle"></i> 2025 渝车档案 - 基于区块链的智能网联汽车全生命周期信用档案平台</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <p class="mb-0">文档版本: V2.1 | 编写团队: 字节工坊 | 日期: 2025年11月28日</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- 自定义JavaScript -->
+     <script src="../js/VehicleManagement.js"></script>
+     <script src="../js/NodeManagement.js"></script>
+</body>
+</html>

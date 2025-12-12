@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap 二维码示例</title>
+    <!-- 引入 Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="mb-4">二维码生成器</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label for="qrText" class="form-label">输入文本或URL：</label>
+                    <input type="text" class="form-control" id="qrText" placeholder="例如：https://example.com" value="https://example.com">
+                </div>
+                <button class="btn btn-primary" onclick="generateQRCode()">生成二维码</button>
+                <button class="btn btn-secondary ms-2" onclick="clearQRCode()">清空</button>
+            </div>
+            <div class="col-md-6">
+                <!-- 二维码将显示在这里 -->
+                <div id="qrcode" class="mt-4 mt-md-0"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入 QRCode.js 库 -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <!-- 引入 Bootstrap JS（如需交互组件） -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    
+<script>
+// 用于存储QRCode实例，方便清空
+let qrcodeInstance = null;
+
+function generateQRCode() {
+    const text = document.getElementById('qrText').value.trim();
+    const container = document.getElementById('qrcode');
+    
+    if (!text) {
+        alert('请输入内容！');
+        return;
+    }
+    
+    // 清空之前的内容
+    container.innerHTML = '';
+    
+    // 创建新的二维码
+    qrcodeInstance = new QRCode(container, {
+        text: text,
+        width: 200,
+        height: 200,
+        colorDark: '#000000',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H // 容错级别：高
+    });
+}
+
+function clearQRCode() {
+    document.getElementById('qrcode').innerHTML = '';
+    document.getElementById('qrText').value = '';
+    qrcodeInstance = null;
+}
+</script>
+</body>
+</html>

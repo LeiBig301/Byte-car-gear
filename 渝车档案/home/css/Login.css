@@ -1,0 +1,255 @@
+        /* 基础样式 - 与登录页面保持一致 */
+        body {
+            background: url("../images/微信图片_20251209114628_90_1.jpg") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* 注册容器样式 */
+        .register-container {
+            max-width: 500px;
+            width: 90%;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(8px);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin: 30px auto;
+        }
+        
+        /* 标题样式 */
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .register-header h2 {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .register-header p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        /* 表单控件样式优化 */
+        .form-control {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: #4a6cf7;
+            box-shadow: 0 0 0 0.25rem rgba(74, 108, 247, 0.2);
+        }
+        
+        .input-group-text {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+        }
+        
+        /* 密码强度指示器 */
+        .password-strength {
+            height: 5px;
+            border-radius: 5px;
+            margin-top: 5px;
+            background-color: #e9ecef;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 5px;
+            transition: width 0.3s, background-color 0.3s;
+        }
+        
+        /* 多步骤注册指示器 */
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #e9ecef;
+            z-index: 1;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            color: #6c757d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 8px;
+            border: 3px solid white;
+        }
+        
+        .step.active .step-number {
+            background-color: #4a6cf7;
+            color: white;
+        }
+        
+        .step.completed .step-number {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+        
+        .step.active .step-label {
+            color: #4a6cf7;
+            font-weight: 600;
+        }
+        
+        /* 步骤内容 */
+        .step-content {
+            display: none;
+        }
+        
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 注册按钮样式 */
+        .btn-register {
+            background: linear-gradient(135deg, #4a6cf7 0%, #6a11cb 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 108, 247, 0.3);
+        }
+        
+        /* 社交登录选项 */
+        .social-register {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin: 0 5px;
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .btn-weixin {
+            background-color: #49d03a;
+        }
+        
+        .btn-facebook {
+            background-color: #4267B2;
+        }
+        
+        .btn-weibo {
+            background-color: #d05b3d;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 576px) {
+            .register-container {
+                padding: 20px 15px;
+                width: 95%;
+            }
+            
+            .step-label {
+                font-size: 0.7rem;
+            }
+            
+            .step-number {
+                width: 28px;
+                height: 28px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* 验证提示样式 */
+        .valid-feedback, .invalid-feedback {
+            display: none;
+            font-size: 0.85rem;
+        }
+        
+        .was-validated .form-control:valid ~ .valid-feedback,
+        .was-validated .form-control:invalid ~ .invalid-feedback {
+            display: block;
+        }
+        
+        /* 协议复选框样式 */
+        .form-check-input:checked {
+            background-color: #4a6cf7;
+            border-color: #4a6cf7;
+        }
+        
+        /* 已有账号链接 */
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .login-link a {
+            color: #4a6cf7;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }

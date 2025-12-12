@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 网页验证 -->
+    <div class="mb-3">
+    <label for="captcha" class="form-label">验证码</label>
+    <div class="input-group"> <!-- 使用输入组将输入框和图片并排 -->
+        <input type="text" class="form-control" id="captcha" name="captcha" placeholder="请输入验证码" required>
+        <!-- 验证码图片，点击可以刷新 -->
+        <span class="input-group-text p-0 border-0">
+            <img id="captchaImage" src="/api/getCaptcha" alt="验证码" title="点击刷新" style="cursor: pointer; height: 38px;">
+        </span>
+    </div>
+    <div class="invalid-feedback">请输入正确的验证码</div>
+
+
+    // 初始化验证码
+let currentCaptcha = generateCaptcha();
+// 页面加载时更新一次验证码图片
+updateCaptchaImage(currentCaptcha);
+
+// 为验证码图片绑定点击刷新事件
+$('#captchaImage').click(function() {
+    currentCaptcha = generateCaptcha();
+    updateCaptchaImage(currentCaptcha);
+});
+
+// 生成随机验证码的函数（4位数字字母组合）
+function generateCaptcha() {
+    var captcha = '';
+    var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    for (var i = 0; i < 4; i++) {
+        captcha += characters.charAt(Math.floor(Math.random() * characters.length));
+    }
+    return captcha;
+}
+
+// 更新验证码图片显示的函数
+function updateCaptchaImage(captchaText) {
+    // 简单处理：将验证码文本显示在图片上
+    // 实际项目中，这里应指向后端生成图片的接口
+    $('#captchaImage').attr('src', '/api/getCaptcha?code=' + encodeURIComponent(captchaText) + '&t=' + new Date().getTime());
+}
+
+<!-- 安装依赖：可以使用 canvas 库来生成图片 -->
+npm install canvas
+
+
+$("#loginForm").submit(function(event) {
+    event.preventDefault();
+    // 1. 获取用户输入的验证码
+    var userInputCaptcha = $("#captcha").val();
+    // 2. 进行客户端简单验证（非空）
+    if (!userInputCaptcha) {
+        showMessage("请输入验证码", "danger");
+        return;
+    }
+    // 3. 与当前生成的验证码进行比较（注意：正式环境应由后端校验）
+    // if (userInputCaptcha.toUpperCase() !== currentCaptcha.toUpperCase()) {
+    //     showMessage("验证码错误", "danger");
+    //     // 刷新验证码
+    //     currentCaptcha = generateCaptcha();
+    //     updateCaptchaImage(currentCaptcha);
+    //     return;
+    // }
+    // 4. 验证通过，继续发送登录请求（Ajax）
+    // 在发送给后端的登录数据中，需要包含验证码字段
+    var loginData = {
+        username: $("#username").val(),
+        password: $("#password").val(),
+        captcha: userInputCaptcha // 加入验证码
+    };
+    // ... 原有的Ajax提交代码 ...
+});
+</body>
+</html>

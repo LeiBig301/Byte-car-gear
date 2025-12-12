@@ -1,0 +1,163 @@
+    :root {
+      --primary-blue: #1a56db;
+      --secondary-blue: #3b82f6;
+      --light-blue: #dbeafe;
+      --dark-gray: #1f2937;
+      --medium-gray: #6b7280;
+      --light-gray: #f3f4f6;
+      --success-green: #10b981;
+      --warning-orange: #f59e0b;
+      --error-red: #ef4444;
+      --gradient-start: #1e40af;
+      --gradient-end: #3b82f6;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+      color: var(--dark-gray);
+    }
+
+    .navbar {
+       background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%) !important;
+      box-shadow: 0 4px 20px rgba(30, 64, 175, 0.2);
+      padding: 0.75rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    
+    .navbar-nav .nav-link {
+      color: rgba(255, 255, 255, 0.9) !important;
+      padding: 0.5rem 1rem !important;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: white !important;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+    }
+
+     .navbar-nav .nav-link i {
+      margin-right: 6px;
+    }
+
+      .custom-card {
+      border-radius: 12px;
+      border: 1px solid #f3f4f6;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      background: white;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .navbar-brand img {
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+  
+
+    .nav-link:hover {
+      color: rgba(255, 255, 255, 0.8) !important;
+    }
+
+    .nav-link.active {
+      color: rgba(255, 255, 255, 0.9) !important;
+    }
+
+    /* 卡片样式 */
+    .custom-card {
+      border-radius: 12px;
+      border: 1px solid #f3f4f6;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      background: white;
+    }
+
+    /* 表格样式 */
+    .custom-table th {
+      background-color: #f9fafb;
+      font-weight: 600;
+      color: #6b7280;
+    }
+
+    .custom-table tbody tr:hover {
+      background-color: #f9fafb;
+    }
+
+    /* 区块链验证区块 */
+    .blockchain-section {
+      background: var(--dark-gray) !important;
+      border-radius: 12px;
+      border: none;
+    }
+
+    /* 里程切换按钮样式 */
+    .mileage-toggle-container {
+      position: relative;
+      display: inline-flex;
+      background-color: #f3f4f6;
+      border-radius: 50px;
+      padding: 3px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .mileage-toggle-btn {
+      padding: 8px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: #6b7280;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 1;
+      position: relative;
+    }
+
+    .mileage-toggle-btn.active {
+      color: white;
+    }
+
+    .mileage-toggle-slider {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      height: calc(100% - 6px);
+      width: calc(50% - 3px);
+      background: linear-gradient(90deg, #3b82f6, #1e40af);
+      border-radius: 50px;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      z-index: 0;
+      box-shadow: 0 2px 5px rgba(59, 130, 246, 0.3);
+    }
+
+    .mileage-toggle-slider.right {
+      left: calc(50%);
+    }
+
+    /* 响应式调整 */
+    @media (max-width: 992px) {
+      .navbar-collapse {
+        padding-top: 1rem;
+      }
+      
+      .nav-item {
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+    }
